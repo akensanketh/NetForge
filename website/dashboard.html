@@ -7,28 +7,30 @@
   <link rel="icon" type="image/png" href="logo-square.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=3.1">
 </head>
 <body>
 
   <!-- Dashboard Top Navbar -->
-  <div class="header-wrapper">
-    <header class="navbar" id="navbar">
+  <header class="header-wrapper">
+    <div class="container navbar">
       <a href="index.html" class="brand">
-        <img src="logo-square.png" alt="NETFORGE" style="width:28px; height:28px; border-radius:6px; object-fit:contain;">
-        <div class="brand-text">NET<span>FORGE</span> <span style="font-size:0.75rem; color:var(--accent-cyan); font-weight:600; margin-left:6px; letter-spacing:1px;">PORTAL</span></div>
+        <div class="brand-icon-wrap">
+          <img src="logo-square.png" alt="NETFORGE" style="width:100%; height:100%; object-fit:contain;">
+        </div>
+        <div class="brand-text">NET<span>FORGE</span></div>
+        <span class="brand-badge">PORTAL</span>
       </a>
 
       <div class="nav-actions">
         <span style="display:flex; align-items:center; gap:8px; font-size:0.85rem; color:var(--text-muted);">
-          <span class="status-indicator"></span> V2Ray Fleet: <strong>100% Operational</strong>
+          <span class="pulse-dot"></span> V2Ray Fleet: <strong style="color:var(--accent-emerald);">100% Operational</strong>
         </span>
         <a href="index.html" class="btn btn-secondary btn-sm">Public Website</a>
-        <a href="login.html" class="btn btn-sm btn-secondary" onclick="handleLogout(event)">Log Out</a>
+        <a href="login.html" class="btn btn-secondary btn-sm" onclick="handleLogout(event)">Log Out</a>
       </div>
-    </header>
-  </div>
+    </div>
+  </header>
 
   <!-- Dashboard Main Layout -->
   <div class="container">
@@ -93,7 +95,7 @@
           <div class="stats-grid">
             <div class="stat-box">
               <div class="stat-label">Subscription Tier</div>
-              <div class="stat-val" style="color:var(--accent-cyan); font-size:1.25rem;">2-Year Pro Shield</div>
+              <div class="stat-val" style="color:var(--purple-light); font-size:1.25rem;">2-Year Pro Shield</div>
             </div>
             <div class="stat-box">
               <div class="stat-label">Active Devices</div>
@@ -120,8 +122,8 @@
             </p>
 
             <div style="display:flex; gap:12px; flex-wrap:wrap;">
-              <button class="btn btn-secondary btn-sm" onclick="alert('Auto-renew settings updated to: ACTIVE')">Manage Auto-Renew</button>
-              <a href="pricing.html" class="btn btn-outline btn-sm">Upgrade / Change Plan</a>
+              <button class="btn btn-secondary btn-sm" onclick="showToast('Auto-renew settings updated to: ACTIVE', 'success')">Manage Auto-Renew</button>
+              <a href="purchase.html" class="btn btn-secondary btn-sm">Upgrade / Change Plan</a>
               <button class="btn btn-outline btn-sm" style="color:var(--accent-rose); border-color:rgba(244,63,94,0.3);" onclick="confirm('Cancel subscription at end of period? You will retain access until Nov 2028.')">Cancel Renewal</button>
             </div>
           </div>
@@ -323,10 +325,10 @@ PersistentKeepalive = 25</code></pre>
           </p>
 
           <div class="card" style="margin-bottom:20px;">
-            <h4 style="color:var(--accent-cyan); font-size:1.15rem; margin-bottom:12px;">🪟 Windows & 🍎 macOS (Desktop)</h4>
+            <h4 style="color:var(--purple-light); font-size:1.15rem; margin-bottom:12px;">🪟 Windows & 🍎 macOS (Desktop)</h4>
             <ol style="padding-left:20px; color:var(--text-muted); line-height:1.8;">
               <li>Install <strong>v2rayN</strong> (Windows) or <strong>V2RayX / Clash Verge</strong> (macOS).</li>
-              <li>Go to the <a href="#" onclick="switchPortalPane('pane-configs')" style="color:var(--accent-cyan);">V2Ray Configs tab</a> and click <strong>Download V2Ray Config (.json)</strong>.</li>
+              <li>Go to the <a href="#" onclick="switchPortalPane('pane-configs')" style="color:var(--purple-light);">V2Ray Configs tab</a> and click <strong>Download V2Ray Config (.json)</strong>.</li>
               <li>In your V2Ray client, select <em>Import from clipboard (vmess://)</em> or load <code>config.json</code>.</li>
               <li>Click <strong>Activate</strong> to establish your encrypted tunnel.</li>
             </ol>
@@ -336,7 +338,7 @@ PersistentKeepalive = 25</code></pre>
             <h4 style="color:var(--accent-emerald); font-size:1.15rem; margin-bottom:12px;">📱 iPhone, iPad & Android (Mobile)</h4>
             <ol style="padding-left:20px; color:var(--text-muted); line-height:1.8;">
               <li>Install <strong>v2rayNG</strong> (Android) or <strong>Shadowrocket / Streisand / FoXray</strong> (iOS).</li>
-              <li>In this dashboard, go to the <a href="#" onclick="switchPortalPane('pane-configs')" style="color:var(--accent-cyan);">V2Ray Configs tab</a> and click <strong>View Mobile QR Code</strong>.</li>
+              <li>In this dashboard, go to the <a href="#" onclick="switchPortalPane('pane-configs')" style="color:var(--purple-light);">V2Ray Configs tab</a> and click <strong>View Mobile QR Code</strong>.</li>
               <li>In your mobile V2Ray app, tap <strong>+ &rarr; Scan QR Code</strong> (or import from clipboard).</li>
               <li>Scan the QR on your screen, name the tunnel <code>NETFORGE</code>, and tap connect!</li>
             </ol>
@@ -390,7 +392,7 @@ sudo systemctl status v2ray</code></pre>
                   <td>2-Year Pro Shield (+3 Mos Free)</td>
                   <td>$78.96</td>
                   <td>Bank Transfer</td>
-                  <td><a href="#" style="color:var(--accent-cyan);" onclick="alert('Downloading PDF Invoice #NF-INV-2026-9041...')">PDF Receipt</a></td>
+                  <td><a href="#" style="color:var(--purple-light);" onclick="alert('Downloading PDF Invoice #NF-INV-2026-9041...')">PDF Receipt</a></td>
                 </tr>
                 <tr>
                   <td><code>#NF-INV-2025-1842</code></td>
@@ -398,7 +400,7 @@ sudo systemctl status v2ray</code></pre>
                   <td>1-Year Security Membership</td>
                   <td>$71.88</td>
                   <td>Bank Transfer</td>
-                  <td><a href="#" style="color:var(--accent-cyan);" onclick="alert('Downloading PDF Invoice #NF-INV-2025-1842...')">PDF Receipt</a></td>
+                  <td><a href="#" style="color:var(--purple-light);" onclick="alert('Downloading PDF Invoice #NF-INV-2025-1842...')">PDF Receipt</a></td>
                 </tr>
               </tbody>
             </table>
@@ -620,7 +622,7 @@ sudo systemctl status v2ray</code></pre>
   </div>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="script.js"></script>
+  <script src="script.js?v=2.1"></script>
 </body>
 </html>
 

@@ -2,450 +2,1135 @@
 <html lang="en">
 
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>NETFORGE VPN | Next-Gen VLESS & Reality Privacy Tunnels</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>NETFORGE — Private Network Infrastructure</title>
   <meta name="description"
-    content="NETFORGE VPN — Modern, undetectable privacy tunnels engineered on VLESS, XTLS-Vision, and Reality. High-speed zero-throttling access for Zoom, YouTube, and global browsing.">
+    content="NETFORGE provides lightweight private connectivity through VLESS, XTLS-Vision and REALITY protocols. Explore modern VPN infrastructure designed for privacy, performance and censorship resistance.">
+  <link rel="icon" type="image/png" href="logo-square.png">
+
+  <!-- Google Fonts: Plus Jakarta Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link
-    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;800&display=block"
     rel="stylesheet">
-  <link rel="icon" type="image/png" href="logo-square.png">
-  <link rel="stylesheet" href="styles.css?v=1.1">
+
+  <style>
+    /* ==========================================================================
+       01. DESIGN TOKENS & SYSTEM VARIABLES
+       Authored against 1280 × 800 reference render
+       ========================================================================== */
+    :root {
+      --u: min(calc(100vw / 1280), calc(100dvh / 760));
+
+      --ink: #ffffff;
+      --ink-muted: #ededed;
+      --panel: #181818;
+      --white-btn: #fdfdfd;
+      --btn-ink: #050505;
+      --glass-fill: rgba(0, 0, 0, 0.78);
+      --glass-line: rgba(255, 255, 255, 0.09);
+
+      --purple: #8B5CF6;
+      --purple-light: #A78BFA;
+      --purple-glow: rgba(139, 92, 246, 0.25);
+
+      --dx: 8.5;
+      --dy: 13.1;
+
+      --font-stack: 'Plus Jakarta Sans', 'PJS', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    /* ==========================================================================
+       02. GLOBAL RESET & BASE STYLES
+       ========================================================================== */
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html,
+    body {
+      height: 100%;
+      width: 100%;
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      background: #000000;
+      color: var(--ink);
+      font-family: var(--font-stack);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-rendering: geometricPrecision;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      border: none;
+      background: none;
+      cursor: pointer;
+    }
+
+    /* ==========================================================================
+       03. HERO SHELL & BACKGROUND VIDEO LAYER
+       ========================================================================== */
+    .hero {
+      position: relative;
+      width: 100vw;
+      height: 100dvh;
+      overflow: hidden;
+      background: #000000;
+      isolation: isolate;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Video Background Container */
+    .bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 1;
+      background: #000000;
+    }
+
+    .bg-video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0;
+      transition: opacity 0.9s cubic-bezier(0.4, 0, 0.2, 1);
+      will-change: opacity;
+    }
+
+    .bg-video.is-active {
+      opacity: 1;
+    }
+
+    /* Subtle Cinematic Lighting Vignette Overlay */
+    .bg-vignette {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 50%,
+          transparent 35%,
+          rgba(0, 0, 0, 0.45) 75%,
+          rgba(0, 0, 0, 0.85) 100%);
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    /* ==========================================================================
+       04. NAVIGATION (DESKTOP & HEADER)
+       ========================================================================== */
+    .nav {
+      position: absolute;
+      top: calc(28 * var(--u));
+      left: 0;
+      right: 0;
+      z-index: 30;
+      padding: 0 calc(48 * var(--u));
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: calc(48 * var(--u));
+      pointer-events: auto;
+    }
+
+    /* Logo Area */
+    .brand-wrap {
+      display: flex;
+      align-items: baseline;
+      gap: calc(10 * var(--u));
+      text-decoration: none;
+      will-change: transform, opacity;
+    }
+
+    .brand-logo {
+      font-size: calc(26 * var(--u));
+      font-weight: 800;
+      letter-spacing: calc(0.45 * var(--u));
+      color: #ffffff;
+      line-height: 1;
+      text-transform: uppercase;
+    }
+
+    .brand-tag {
+      font-size: calc(9.5 * var(--u));
+      font-weight: 600;
+      letter-spacing: calc(1.8 * var(--u));
+      color: rgba(255, 255, 255, 0.55);
+      text-transform: uppercase;
+      font-family: var(--font-stack);
+    }
+
+    /* Center Navigation Links */
+    .nav-links-wrap {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      align-items: center;
+      gap: calc(34 * var(--u));
+      list-style: none;
+      will-change: transform, opacity;
+    }
+
+    .nav-link {
+      font-size: calc(14 * var(--u));
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.75);
+      letter-spacing: calc(-0.15 * var(--u));
+      transition: color 0.22s ease;
+      position: relative;
+      padding: calc(6 * var(--u)) 0;
+    }
+
+    .nav-link:hover {
+      color: #ffffff;
+    }
+
+    /* Right Navigation Actions */
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: calc(12 * var(--u));
+    }
+
+    .nav-btn-login {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: calc(42 * var(--u));
+      padding: 0 calc(22 * var(--u));
+      border-radius: 9999px;
+      font-size: calc(13.5 * var(--u));
+      font-weight: 500;
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      transition: background 0.22s ease, border-color 0.22s ease, color 0.22s ease;
+      will-change: transform, opacity;
+    }
+
+    .nav-btn-login:hover {
+      background: rgba(255, 255, 255, 0.14);
+      border-color: rgba(255, 255, 255, 0.25);
+      color: #ffffff;
+    }
+
+    .nav-btn-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: calc(8 * var(--u));
+      height: calc(42 * var(--u));
+      padding: 0 calc(22 * var(--u));
+      border-radius: 9999px;
+      font-size: calc(13.5 * var(--u));
+      font-weight: 600;
+      color: var(--btn-ink);
+      background: var(--white-btn);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.22s ease, background 0.22s ease;
+      will-change: transform, opacity;
+    }
+
+    .nav-btn-cta svg {
+      width: calc(14 * var(--u));
+      height: calc(14 * var(--u));
+      stroke: var(--btn-ink);
+      transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .nav-btn-cta:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 20px rgba(255, 255, 255, 0.28);
+      background: #ffffff;
+    }
+
+    .nav-btn-cta:hover svg {
+      transform: translate(2px, -2px);
+    }
+
+    /* Burger Button (Tablet & Mobile) */
+    .burger-btn {
+      display: none;
+      width: 42px;
+      height: 36px;
+      padding: 6px;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 6px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      z-index: 40;
+      will-change: transform, opacity;
+    }
+
+    .burger-line {
+      width: 20px;
+      height: 2px;
+      background: #ffffff;
+      border-radius: 2px;
+      transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s ease;
+    }
+
+    .burger-btn.is-active .burger-line:first-child {
+      transform: translateY(4px) rotate(45deg);
+    }
+
+    .burger-btn.is-active .burger-line:last-child {
+      transform: translateY(-4px) rotate(-45deg);
+    }
+
+    /* ==========================================================================
+       05. MOBILE NAVIGATION MENU OVERLAY
+       ========================================================================== */
+    .menu {
+      display: none;
+      position: fixed;
+      top: 76px;
+      left: 20px;
+      right: 20px;
+      z-index: 35;
+      background: rgba(12, 12, 18, 0.94);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 20px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.8), 0 0 40px rgba(139, 92, 246, 0.12);
+      backdrop-filter: blur(28px);
+      -webkit-backdrop-filter: blur(28px);
+      padding: 24px;
+      opacity: 0;
+      transform: translateY(-12px) scale(0.98);
+      pointer-events: none;
+      transition: opacity 0.25s cubic-bezier(0.16, 1, 0.3, 1), transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .menu.is-open {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+    }
+
+    .menu-links {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .menu-link {
+      font-size: 17px;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.85);
+      padding: 4px 0;
+      transition: color 0.18s ease;
+    }
+
+    .menu-link:hover {
+      color: #ffffff;
+    }
+
+    .menu-divider {
+      height: 1px;
+      background: rgba(255, 255, 255, 0.1);
+      margin: 20px 0;
+    }
+
+    .menu-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .menu-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 46px;
+      border-radius: 9999px;
+      font-size: 15px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+
+    .menu-btn-login {
+      background: rgba(255, 255, 255, 0.08);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    .menu-btn-cta {
+      background: var(--white-btn);
+      color: var(--btn-ink);
+      gap: 8px;
+    }
+
+    /* ==========================================================================
+       06. HERO INNER & CENTERED CONTENT
+       ========================================================================== */
+    .hero-inner {
+      position: relative;
+      z-index: 20;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      height: 100%;
+      padding: calc(60 * var(--u)) calc(32 * var(--u)) 0;
+      pointer-events: auto;
+    }
+
+    /* Headline with Masked Rise Spans */
+    .hero-title {
+      font-size: calc(89 * var(--u));
+      line-height: calc(90 * var(--u));
+      font-weight: 500;
+      letter-spacing: calc(-1 * var(--u));
+      color: #ffffff;
+      margin: 0;
+      padding: 0;
+      text-align: center;
+      font-family: var(--font-stack);
+    }
+
+    .hero-title .ln {
+      display: block;
+      overflow: hidden;
+      padding-bottom: calc(4 * var(--u));
+    }
+
+    .hero-title .ln-i {
+      display: inline-block;
+      will-change: transform, opacity;
+    }
+
+    /* Supporting Description */
+    .hero-desc {
+      font-size: calc(16.5 * var(--u));
+      line-height: calc(26 * var(--u));
+      font-weight: 400;
+      letter-spacing: calc(-0.15 * var(--u));
+      color: var(--ink-muted);
+      margin: calc(28 * var(--u)) auto calc(38 * var(--u));
+      max-width: calc(680 * var(--u));
+      text-align: center;
+      will-change: transform, opacity;
+    }
+
+    .desc-br {
+      display: block;
+    }
+
+    /* Hero CTA Buttons Group */
+    .hero-cta-group {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: calc(16 * var(--u));
+      will-change: transform, opacity;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: calc(10 * var(--u));
+      height: calc(52 * var(--u));
+      padding: 0 calc(32 * var(--u));
+      border-radius: 9999px;
+      font-size: calc(15 * var(--u));
+      font-family: var(--font-stack);
+      text-decoration: none;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.22s ease, background 0.22s ease, border-color 0.22s ease;
+    }
+
+    .btn-arrow {
+      width: calc(16 * var(--u));
+      height: calc(16 * var(--u));
+      stroke: currentColor;
+      transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* Primary CTA: Minimal White */
+    .btn-primary {
+      background: var(--white-btn);
+      color: var(--btn-ink);
+      font-weight: 600;
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+    }
+
+    .btn-primary:hover {
+      transform: scale(1.025);
+      box-shadow: 0 6px 30px rgba(255, 255, 255, 0.3);
+      background: #ffffff;
+    }
+
+    .btn-primary:hover .btn-arrow {
+      transform: translate(2px, -2px);
+    }
+
+    /* Secondary CTA: Soft Translucent Glass */
+    .btn-secondary {
+      background: rgba(0, 0, 0, 0.42);
+      color: #ffffff;
+      font-weight: 500;
+      border: 1px solid var(--glass-line);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: rgba(255, 255, 255, 0.25);
+      transform: scale(1.025);
+      box-shadow: 0 0 25px rgba(139, 92, 246, 0.2);
+    }
+
+    .btn-secondary:hover .btn-arrow {
+      transform: translate(2px, -2px);
+    }
+
+    /* Subtle Technical Protocol Identifier */
+    .tech-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: calc(8 * var(--u));
+      margin-top: calc(42 * var(--u));
+      font-family: 'Plus Jakarta Sans', monospace;
+      font-size: calc(11.5 * var(--u));
+      font-weight: 600;
+      letter-spacing: calc(1.6 * var(--u));
+      color: rgba(255, 255, 255, 0.45);
+      text-transform: uppercase;
+      will-change: opacity, transform;
+    }
+
+    .tech-dot {
+      width: calc(6 * var(--u));
+      height: calc(6 * var(--u));
+      border-radius: 50%;
+      background: var(--purple-light);
+      box-shadow: 0 0 10px var(--purple);
+    }
+
+    /* ==========================================================================
+       07. ENTRANCE ANIMATION INITIAL STATES & TIMELINE
+       ========================================================================== */
+    /* Armed state prior to JS triggering entrance */
+    .hero.is-animating .hero-title .ln:first-child .ln-i {
+      opacity: 0;
+      transform: translateY(115%);
+    }
+
+    .hero.is-animating .hero-title .ln:last-child .ln-i {
+      opacity: 0;
+      transform: translateY(115%);
+    }
+
+    .hero.is-animating .brand-wrap {
+      opacity: 0;
+      transform: translateY(-8px);
+    }
+
+    .hero.is-animating .nav-links-wrap {
+      opacity: 0;
+      transform: translateX(-50%) translateY(-8px);
+    }
+
+    .hero.is-animating .hero-desc {
+      opacity: 0;
+      transform: translateY(18px);
+    }
+
+    .hero.is-animating .nav-btn-login,
+    .hero.is-animating .burger-btn {
+      opacity: 0;
+      transform: translateY(-8px);
+    }
+
+    .hero.is-animating .nav-btn-cta {
+      opacity: 0;
+      transform: translateY(-8px);
+    }
+
+    .hero.is-animating .btn-primary {
+      opacity: 0;
+      transform: translateY(18px) scale(0.96);
+    }
+
+    .hero.is-animating .btn-secondary {
+      opacity: 0;
+      transform: translateY(18px) scale(0.96);
+    }
+
+    .hero.is-animating .tech-pill {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+
+    /* Animation Active Phase: Timing per Sellix Reference */
+    .hero.animate-in .hero-title .ln:first-child .ln-i {
+      animation: lnRise 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.12s forwards;
+    }
+
+    .hero.animate-in .hero-title .ln:last-child .ln-i {
+      animation: lnRise 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.22s forwards;
+    }
+
+    .hero.animate-in .brand-wrap {
+      animation: elementFadeLift 0.65s ease 0.46s forwards;
+    }
+
+    .hero.animate-in .nav-links-wrap {
+      animation: navLinksFade 0.65s ease 0.54s forwards;
+    }
+
+    .hero.animate-in .hero-desc {
+      animation: elementFadeLift 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.58s forwards;
+    }
+
+    .hero.animate-in .nav-btn-login,
+    .hero.animate-in .burger-btn {
+      animation: elementFadeLift 0.60s ease 0.68s forwards;
+    }
+
+    .hero.animate-in .nav-btn-cta {
+      animation: elementFadeLift 0.60s ease 0.73s forwards;
+    }
+
+    .hero.animate-in .btn-primary {
+      animation: btnRiseScale 0.70s cubic-bezier(0.16, 1, 0.3, 1) 0.90s forwards;
+    }
+
+    .hero.animate-in .btn-secondary {
+      animation: btnRiseScale 0.70s cubic-bezier(0.16, 1, 0.3, 1) 0.97s forwards;
+    }
+
+    .hero.animate-in .tech-pill {
+      animation: elementFadeLift 0.70s ease 1.05s forwards;
+    }
+
+    @keyframes lnRise {
+      0% {
+        opacity: 0;
+        transform: translateY(115%);
+      }
+
+      100% {
+        opacity: 1;
+        transform: translateY(0%);
+      }
+    }
+
+    @keyframes elementFadeLift {
+      0% {
+        opacity: 0;
+        transform: translateY(16px);
+      }
+
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes navLinksFade {
+      0% {
+        opacity: 0;
+        transform: translateX(-50%) translateY(16px);
+      }
+
+      100% {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0);
+      }
+    }
+
+    @keyframes btnRiseScale {
+      0% {
+        opacity: 0;
+        transform: translateY(18px) scale(0.96);
+      }
+
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    /* ==========================================================================
+       08. RESPONSIVE BREAKPOINTS (TABLET, MOBILE, NARROW, SHORT)
+       ========================================================================== */
+
+    /* Tablet (max-width: 1160px) */
+    @media (max-width: 1160px) {
+      .nav-links-wrap {
+        display: none !important;
+      }
+
+      .nav-actions {
+        display: none !important;
+      }
+
+      .burger-btn {
+        display: flex;
+      }
+
+      .menu {
+        display: block;
+      }
+    }
+
+    /* Mobile (max-width: 552px) */
+    @media (max-width: 552px) {
+      .nav {
+        top: 0;
+        height: 56px;
+        padding: 0 20px;
+      }
+
+      .brand-logo {
+        font-size: 22px;
+        letter-spacing: 0.35px;
+      }
+
+      .brand-tag {
+        font-size: 8px;
+        letter-spacing: 1.2px;
+      }
+
+      .burger-btn {
+        width: 42px;
+        height: 36px;
+      }
+
+      .hero-inner {
+        padding: 72px 20px 24px;
+        justify-content: center;
+      }
+
+      .hero-title {
+        font-size: clamp(38px, 11vw, 50px);
+        line-height: 1.08;
+        letter-spacing: -0.6px;
+      }
+
+      .hero-desc {
+        font-size: 14.5px;
+        line-height: 22px;
+        margin: 20px auto 28px;
+        max-width: 380px;
+      }
+
+      .desc-br {
+        display: none;
+      }
+
+      .hero-cta-group {
+        flex-direction: column;
+        width: 100%;
+        max-width: 320px;
+        gap: 12px;
+      }
+
+      .btn {
+        width: 100%;
+        height: 48px;
+        font-size: 15px;
+        padding: 0 24px;
+      }
+
+      .tech-pill {
+        margin-top: 24px;
+        font-size: 10px;
+        letter-spacing: 1.2px;
+      }
+    }
+
+    /* Narrow Phones (max-width: 353px) */
+    @media (max-width: 353px) {
+      .hero-title {
+        font-size: 34px;
+        line-height: 1.06;
+      }
+
+      .hero-desc {
+        font-size: 13.5px;
+        line-height: 20px;
+      }
+
+      .btn {
+        height: 44px;
+        font-size: 14px;
+      }
+    }
+
+    /* Short Landscape Displays (max-width: 552px and max-height: 460px) */
+    @media (max-width: 552px) and (max-height: 460px) {
+      .nav {
+        height: 44px;
+        padding: 0 16px;
+      }
+
+      .hero-inner {
+        padding: 50px 16px 12px;
+      }
+
+      .hero-title {
+        font-size: 28px;
+        line-height: 1.05;
+      }
+
+      .hero-desc {
+        font-size: 12px;
+        line-height: 17px;
+        margin: 8px auto 14px;
+      }
+
+      .hero-cta-group {
+        flex-direction: row;
+        gap: 10px;
+      }
+
+      .btn {
+        height: 38px;
+        font-size: 13px;
+        padding: 0 16px;
+      }
+
+      .tech-pill {
+        display: none;
+      }
+    }
+
+    /* Prefers Reduced Motion */
+    @media (prefers-reduced-motion: reduce) {
+
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+
+      .bg-video {
+        transition: none !important;
+      }
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--purple-light);
+      outline-offset: 2px;
+    }
+  </style>
 </head>
 
 <body>
 
-  <!-- Floating Glass Navbar -->
-  <div class="header-wrapper">
-    <header class="navbar" id="navbar">
-      <a href="index.html" class="brand">
-        <img src="logo-square.png" alt="NETFORGE" style="width:28px; height:28px; border-radius:6px; object-fit:contain;">
-        <div class="brand-text">NET<span>FORGE</span></div>
+  <!-- Full-Viewport Hero Shell -->
+  <main class="hero is-animating" id="hero">
+
+    <!-- Background Layer: Looping Dual-Video Purple Earth & Starfield -->
+    <div class="bg">
+      <video class="bg-video is-active" id="bgVideoA"
+        poster="https://d2ol7oe51mr4n9.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/82e7eb75-c65f-490a-99b5-f3d1cad54200.webp"
+        autoplay muted loop playsinline preload="auto" disablepictureinpicture aria-hidden="true">
+        <source
+          src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260912_104036_bd6924f6-3c8e-417e-8465-6d03c8c2e9e6.mp4"
+          type="video/mp4">
+      </video>
+      <video class="bg-video" id="bgVideoB"
+        poster="https://d2ol7oe51mr4n9.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/82e7eb75-c65f-490a-99b5-f3d1cad54200.webp"
+        muted loop playsinline preload="auto" disablepictureinpicture aria-hidden="true">
+        <source
+          src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260912_104036_bd6924f6-3c8e-417e-8465-6d03c8c2e9e6.mp4"
+          type="video/mp4">
+      </video>
+      <div class="bg-vignette"></div>
+    </div>
+
+    <!-- Pinned Desktop & Mobile Header Navigation -->
+    <header class="nav">
+      <!-- NETFORGE Brand Logo -->
+      <a href="index.html" class="brand-wrap">
+        <span class="brand-logo">NETFORGE</span>
+        <span class="brand-tag">PRIVATE NETWORK</span>
       </a>
 
-                  <ul class="nav-links">
-        <li><a href="index.html" class="active">Home</a></li>
-        <li><a href="vpn.html">VPN</a></li>
-        <li><a href="purchase.html">Purchase</a></li>
-        <li><a href="locations.html">Locations</a></li>
-        <li><a href="status.html">Status</a></li>
-        <li><a href="docs.html">Docs</a></li>
-        <li><a href="support.html">Support</a></li>
+      <!-- Desktop Navigation Links -->
+      <ul class="nav-links-wrap">
+        <li><a href="about.html" class="nav-link">About</a></li>
+        <li><a href="purchase.html" class="nav-link">Pricing</a></li>
+        <li><a href="docs.html" class="nav-link">Documentation</a></li>
+        <li><a href="support.html" class="nav-link">Support</a></li>
       </ul>
 
+      <!-- Desktop Actions -->
       <div class="nav-actions">
-        <a href="login.html?tab=register" class="btn btn-primary btn-sm">Get Started</a>
-        <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle navigation">
-          <span></span><span></span><span></span>
-        </button>
+        <a href="login.html" class="nav-btn-login">Login</a>
+        <a href="purchase.html" class="nav-btn-cta">
+          <span>Get Started</span>
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round">
+            <path d="M5 11L11 5M11 5H6M11 5V10" />
+          </svg>
+        </a>
       </div>
+
+      <!-- Mobile Hamburger Button -->
+      <button class="burger-btn" id="burgerBtn" aria-label="Toggle navigation menu" aria-expanded="false"
+        aria-controls="menu">
+        <span class="burger-line"></span>
+        <span class="burger-line"></span>
+      </button>
     </header>
-  </div>
 
-  <!-- 1. Hero Section (Inspired by Dribbble Reference) -->
-  <section class="hero-section" id="hero">
-    <div class="hero-glow-aura"></div>
-    <div class="container hero-content">
-      <div class="pill-badge">
-        <span class="status-dot"></span> Undetectable VLESS + Reality Protocol Architecture
+    <!-- Mobile Drawer Menu -->
+    <nav class="menu" id="menu" aria-hidden="true">
+      <div class="menu-inner">
+        <div class="menu-links">
+          <a href="about.html" class="menu-link">About</a>
+          <a href="purchase.html" class="menu-link">Pricing</a>
+          <a href="docs.html" class="menu-link">Documentation</a>
+          <a href="support.html" class="menu-link">Support</a>
+        </div>
+        <div class="menu-divider"></div>
+        <div class="menu-actions">
+          <a href="login.html" class="menu-btn menu-btn-login">Login</a>
+          <a href="purchase.html" class="menu-btn menu-btn-cta">
+            <span>Get Started</span>
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round" style="width:14px;height:14px;">
+              <path d="M5 11L11 5M11 5H6M11 5V10" />
+            </svg>
+          </a>
+        </div>
       </div>
+    </nav>
 
+    <!-- Centered Hero Composition -->
+    <div class="hero-inner">
+      <!-- Main Two-Line Masked Headline -->
       <h1 class="hero-title">
-        Browse Unrestricted<br>
-        <span class="gradient-heading">With High-Speed Stealth Tunnels</span>
+        <span class="ln">
+          <span class="ln-i">Private access.</span>
+        </span>
+        <span class="ln">
+          <span class="ln-i">Beyond borders.</span>
+        </span>
       </h1>
 
+      <!-- Supporting Technical Description -->
       <p class="hero-desc">
-        Engineered for total privacy and zero ISP throttling. Experience high-throughput anti-censorship tunnels optimized specifically for Zoom, YouTube, and global browsing without speed caps or connection drops.
+        A lightweight privacy tunnel built on VLESS, XTLS-Vision and REALITY,<br class="desc-br">
+        engineered for secure connectivity, modern censorship resistance,<br class="desc-br">
+        and efficient access across borders.
       </p>
 
-      <div class="hero-cta-wrapper">
-        <a href="#early-access" class="btn btn-primary btn-lg">Request Early Access (First 20 Members) &rarr;</a>
-        <span class="hero-subtext">Exclusive early access limited to first 20 members &bull; No credit card required</span>
+      <!-- CTA Action Buttons -->
+      <div class="hero-cta-group">
+        <a href="purchase.html" class="btn btn-primary">
+          <span>Get Started</span>
+          <svg class="btn-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 11L11 5M11 5H6M11 5V10" />
+          </svg>
+        </a>
+
+        <a href="about.html" class="btn btn-secondary">
+          <span>More Info</span>
+          <svg class="btn-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 11L11 5M11 5H6M11 5V10" />
+          </svg>
+        </a>
+      </div>
+
+      <!-- Subtle Monospaced Protocol Indicator -->
+      <div class="tech-pill">
+        <span class="tech-dot"></span>
+        <span>VLESS / REALITY / XTLS-VISION</span>
       </div>
     </div>
 
-    <!-- Dribbble-Style Globe Horizon Graphic -->
-    <div class="hero-globe-wrapper">
-      <img src="globe.svg" alt="Cyber Grid Horizon" class="hero-globe-img">
-    </div>
-  </section>
+  </main>
 
-  <!-- Standards & Open Tech Strip -->
-  <div class="trust-strip">
-    <div class="container">
-      <div class="trust-logos">
-        <div class="trust-brand">🛡️ VLESS Protocol</div>
-        <div class="trust-brand">⚡ XTLS-Vision Flow</div>
-        <div class="trust-brand">🔒 REALITY Stealth</div>
-        <div class="trust-brand">🎥 Zero-Lag Streaming</div>
-        <div class="trust-brand">🌐 Zero ISP Throttling</div>
-      </div>
-    </div>
-  </div>
+  <!-- ==========================================================================
+       09. JAVASCRIPT: ENTRANCE, BURGER & VIDEO CROSS-FADE CONTROLLERS
+       ========================================================================== -->
+  <script>
+    /* --------------------------------------------------------------------------
+       A. ENTRANCE ANIMATION CONTROLLER
+       -------------------------------------------------------------------------- */
+    (function initEntrance() {
+      const hero = document.getElementById('hero');
+      if (!hero) return;
 
-  <!-- 2. VPN Features Section -->
-  <section class="section" id="features">
-    <div class="container">
-      <div class="section-head">
-        <span class="tag-label">CORE CAPABILITIES</span>
-        <h2 class="section-title">Engineered Without Bloat</h2>
-        <p class="section-desc">Focused exclusively on rock-solid cryptography, system efficiency, and transparent
-          network tunneling.</p>
-      </div>
+      // Check reduced motion preference
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        hero.classList.remove('is-animating');
+        return;
+      }
 
-      <div class="cards-grid">
-        <div class="card">
-          <div class="card-icon">⚡</div>
-          <h3 class="card-title">VLESS + XTLS-Vision</h3>
-          <p class="card-text">Ultra-low latency proxy transport eliminating double-encryption overhead. Handles high-bitrate video streams and video conferences without buffering.</p>
-        </div>
+      function triggerEntrance() {
+        hero.classList.add('animate-in');
 
-        <div class="card">
-          <div class="card-icon">🎭</div>
-          <h3 class="card-title">Reality Obfuscation</h3>
-          <p class="card-text">Directly mimics standard TLS handshakes to verified public servers. Active probing by ISPs or deep packet inspection firewalls sees regular HTTPS traffic.</p>
-        </div>
+        // Cleanup class after animations conclude
+        setTimeout(() => {
+          hero.classList.remove('is-animating', 'animate-in');
+        }, 1800);
+      }
 
-        <div class="card">
-          <div class="card-icon">📹</div>
-          <h3 class="card-title">Zoom & Meeting Optimization</h3>
-          <p class="card-text">Specialized routing profiles optimized for Zoom, Google Meet, and Microsoft Teams. Zero packet dropouts during crucial calls.</p>
-        </div>
+      // Synchronous wait on font loading with safety fallback
+      if (document.fonts && document.fonts.ready) {
+        Promise.race([
+          document.fonts.ready,
+          new Promise((resolve) => setTimeout(resolve, 800))
+        ]).then(() => {
+          requestAnimationFrame(triggerEntrance);
+        });
+      } else {
+        setTimeout(triggerEntrance, 100);
+      }
+    })();
 
-        <div class="card">
-          <div class="card-icon">▶️</div>
-          <h3 class="card-title">YouTube & Media Fastpath</h3>
-          <p class="card-text">Bypasses ISP video rate-limiting with dedicated multi-CDN ingress routes, unlocking full 4K 60fps streaming speeds.</p>
-        </div>
+    /* --------------------------------------------------------------------------
+       B. MOBILE BURGER & DRAWER MENU CONTROLLER
+       -------------------------------------------------------------------------- */
+    (function initBurger() {
+      const burgerBtn = document.getElementById('burgerBtn');
+      const menu = document.getElementById('menu');
+      if (!burgerBtn || !menu) return;
 
-        <div class="card">
-          <div class="card-icon">🛡️</div>
-          <h3 class="card-title">DNS Leak Isolation</h3>
-          <p class="card-text">All domain resolution queries are strictly routed through encrypted gateway endpoints, preventing ISP query eavesdropping.</p>
-        </div>
+      function toggleMenu(open) {
+        const isOpen = typeof open === 'boolean' ? open : !menu.classList.contains('is-open');
+        menu.classList.toggle('is-open', isOpen);
+        burgerBtn.classList.toggle('is-active', isOpen);
+        burgerBtn.setAttribute('aria-expanded', String(isOpen));
+        menu.setAttribute('aria-hidden', String(!isOpen));
+      }
 
-        <div class="card">
-          <div class="card-icon">📱</div>
-          <h3 class="card-title">Cross-Client Compatibility</h3>
-          <p class="card-text">Works directly with standard, battle-tested clients like v2rayNG, v2rayN, and Hiddify, as well as the native NETFORGE client.</p>
-        </div>
-      </div>
-    </div>
-  </section>
+      burgerBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        toggleMenu();
+      });
 
-  <!-- 3. How NETFORGE Works Section -->
-  <section class="section" id="how-it-works" style="background: rgba(255, 255, 255, 0.01);">
-    <div class="container">
-      <div class="section-head">
-        <span class="tag-label">TRANSPARENT PIPELINE</span>
-        <h2 class="section-title">How NETFORGE Works</h2>
-        <p class="section-desc">A streamlined 3-step cryptographic architecture that protects your packets from origin
-          to destination.</p>
-      </div>
+      // Close menu on clicks outside
+      document.addEventListener('click', (e) => {
+        if (menu.classList.contains('is-open') && !menu.contains(e.target) && e.target !== burgerBtn) {
+          toggleMenu(false);
+        }
+      });
 
-      <div class="pipeline-flow">
-        <!-- Step 1 -->
-        <div class="pipeline-step">
-          <span class="step-badge">STEP 01</span>
-          <h3>Client Configuration & Profile</h3>
-          <p>Your client configures an authenticated VLESS identity with your dedicated UUID and ephemeral Reality keys. No user account credentials are leaked over the wire.</p>
-        </div>
+      // Close on Escape key press
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && menu.classList.contains('is-open')) {
+          toggleMenu(false);
+          burgerBtn.focus();
+        }
+      });
 
-        <!-- Step 2 -->
-        <div class="pipeline-step">
-          <span class="step-badge">STEP 02</span>
-          <h3>Reality Stealth Handshake</h3>
-          <p>The tunnel encapsulates packet flows inside standard TLS 1.3 handshakes targeting legitimate public domains (like Zoom and Google). Deep-packet firewalls cannot distinguish it from everyday web traffic.</p>
-        </div>
+      // Close menu on navigation link clicks
+      menu.querySelectorAll('a').forEach((link) => {
+        link.addEventListener('click', () => toggleMenu(false));
+      });
+    })();
 
-        <!-- Step 3 -->
-        <div class="pipeline-step">
-          <span class="step-badge">STEP 03</span>
-          <h3>High-Throughput Gateway Egress</h3>
-          <p>Traffic routes directly through dedicated high-speed cloud nodes with native IPv4/IPv6 support, stripping ISP video throttles and masking your true origin IP address.</p>
-        </div>
-      </div>
-    </div>
-  </section>
+    /* --------------------------------------------------------------------------
+       C. BACKGROUND VIDEO CONTROLLER (DUAL CROSS-FADE SYSTEM)
+       -------------------------------------------------------------------------- */
+    (function initVideoBackground() {
+      const vidA = document.getElementById('bgVideoA');
+      const vidB = document.getElementById('bgVideoB');
+      if (!vidA || !vidB) return;
 
-  <!-- 4. Security & Privacy Section -->
+      // Handle reduced motion preference
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        vidA.pause();
+        vidB.pause();
+        return;
+      }
 
-  <section class="section" id="security">
-    <div class="container">
-      <div class="section-head">
-        <span class="tag-label">CRYPTOGRAPHIC INTEGRITY</span>
-        <h2 class="section-title">Security & Privacy First</h2>
-        <p class="section-desc">Honest, verified technical specifications. We prioritize clean code over exaggerated
-          marketing claims.</p>
-      </div>
+      let activeVid = vidA;
+      let inactiveVid = vidB;
+      const CLIP_DURATION = 10.04;
+      const FADE_OFFSET = 0.90; // 0.9s cross-fade timing
+      let isTransitioning = false;
 
-      <div class="cards-grid">
-        <div class="card">
-          <div class="card-icon">🔐</div>
-          <h3 class="card-title">XTLS-Vision Flow</h3>
-          <p class="card-text">Advanced flow control eliminates traditional 'TLS-in-TLS' packet length patterns, rendering proxy traffic immune to heuristic statistical analysis.</p>
-        </div>
+      function handleLoopCheck() {
+        if (isTransitioning) return;
 
-        <div class="card">
-          <div class="card-icon">🔑</div>
-          <h3 class="card-title">X25519 Reality Keys</h3>
-          <p class="card-text">Modern Curve25519 cryptographic key exchange with authenticated short IDs for strong forward secrecy on every session.</p>
-        </div>
+        // When active video reaches the 0.9s loop boundary
+        if (activeVid.currentTime >= (CLIP_DURATION - FADE_OFFSET)) {
+          isTransitioning = true;
 
-        <div class="card">
-          <div class="card-icon">⚡</div>
-          <h3 class="card-title">Zero Protocol Signatures</h3>
-          <p class="card-text">Unlike OpenVPN or legacy protocols which carry identifiable packet header signatures, V2Ray (VMess/Reality) traffic is indistinguishable from standard browser HTTPS.</p>
-        </div>
+          // Prepare inactive video to start seamless loop
+          inactiveVid.currentTime = 0;
+          const playPromise = inactiveVid.play();
+          if (playPromise !== undefined) {
+            playPromise.catch(() => { });
+          }
 
-        <div class="card">
-          <div class="card-icon">🛡️</div>
-          <h3 class="card-title">No Telemetry Tracking</h3>
-          <p class="card-text">The NETFORGE website and client configurations contain no tracking scripts, advertising pixels, or behavior surveillance beacons.</p>
-        </div>
-      </div>
-    </div>
-  </section>
+          // Swap active visual classes
+          inactiveVid.classList.add('is-active');
+          activeVid.classList.remove('is-active');
 
-  <!-- 5. Supported Platforms & Client Apps -->
-  <section class="section" id="platforms" style="background: rgba(255, 255, 255, 0.01);">
-    <div class="container">
-      <div class="section-head">
-        <span class="tag-label">CLIENT APPS & ECOSYSTEM</span>
-        <h2 class="section-title">Supported Platforms & Downloads</h2>
-        <p class="section-desc">Connect immediately with established open-source clients, or join the beta for our upcoming native NETFORGE client.</p>
-      </div>
+          // Settle roles after 0.9s CSS cross-fade completes
+          setTimeout(() => {
+            activeVid.pause();
+            const prevActive = activeVid;
+            activeVid = inactiveVid;
+            inactiveVid = prevActive;
+            isTransitioning = false;
+          }, 950);
+        }
+      }
 
-      <div class="platforms-grid">
-        <!-- Windows Platform Card -->
-        <div class="platform-card" style="position: relative; overflow: hidden; opacity: 0.85;">
-          <div style="position: absolute; top: 16px; right: 16px; background: rgba(245, 158, 11, 0.18); color: #f59e0b; border: 1px solid rgba(245, 158, 11, 0.45); font-size: 0.72rem; font-weight: 700; padding: 4px 10px; border-radius: 20px; letter-spacing: 0.5px;">
-            UNDER DEVELOPMENT
-          </div>
-          <div class="platform-header">
-            <div class="platform-icon-box" style="border-color: rgba(245, 158, 11, 0.4); background: rgba(245, 158, 11, 0.1);">🪟</div>
-            <div class="platform-title-group">
-              <h3>NETFORGE Windows</h3>
-              <span style="color: #f59e0b;">Windows 10 & 11 (64-bit) &bull; Under Development</span>
-            </div>
-          </div>
-          <p style="color:var(--text-secondary); font-size:0.92rem;">
-            Our dedicated Windows client is currently under active development. Engineered with native proxy switching, one-click subscription syncing, and zero telemetry.
-          </p>
-          <ul class="platform-specs">
-            <li><span class="check-cyan">✓</span> One-click VLESS Reality subscription sync</li>
-            <li><span class="check-cyan">✓</span> Automated Windows System Proxy mode</li>
-            <li><span class="check-cyan">✓</span> Built-in real-time latency ping diagnostics</li>
-            <li><span style="color:#f59e0b; font-weight:700;">⏳</span> Under active development</li>
-          </ul>
-          <div style="display: flex; gap: 10px; flex-direction: column;">
-            <button class="btn btn-secondary btn-full" disabled style="opacity: 0.5; cursor: not-allowed; pointer-events: none; border-color: rgba(245, 158, 11, 0.3); color: #f59e0b;">
-              🚧 Windows Client (Under Development)
-            </button>
-            <p style="font-size: 0.8rem; color: var(--text-dim); text-align: center;">
-              Client application is currently under development.
-            </p>
-          </div>
-        </div>
+      vidA.addEventListener('timeupdate', () => {
+        if (activeVid === vidA) handleLoopCheck();
+      });
 
-        <!-- Android Platform Card -->
-        <div class="platform-card" style="position: relative; overflow: hidden; opacity: 0.85;">
-          <div style="position: absolute; top: 16px; right: 16px; background: rgba(245, 158, 11, 0.18); color: #f59e0b; border: 1px solid rgba(245, 158, 11, 0.45); font-size: 0.72rem; font-weight: 700; padding: 4px 10px; border-radius: 20px; letter-spacing: 0.5px;">
-            UNDER DEVELOPMENT
-          </div>
-          <div class="platform-header">
-            <div class="platform-icon-box" style="border-color: rgba(245, 158, 11, 0.4); background: rgba(245, 158, 11, 0.1);">🤖</div>
-            <div class="platform-title-group">
-              <h3>NETFORGE Android</h3>
-              <span style="color: #f59e0b;">Android 8.0+ &bull; Under Development</span>
-            </div>
-          </div>
-          <p style="color:var(--text-secondary); font-size:0.92rem;">
-            Our dedicated Android client is currently under active development. Engineered for seamless mobile roaming, low battery drain, and Always-On VPN protection.
-          </p>
-          <ul class="platform-specs">
-            <li><span class="check-cyan">✓</span> Scan QR code directly from your NETFORGE dashboard</li>
-            <li><span class="check-cyan">✓</span> Negligible battery drain (~2%/hr) with XTLS-Vision</li>
-            <li><span class="check-cyan">✓</span> Compatible with native Android Always-On VPN</li>
-            <li><span style="color:#f59e0b; font-weight:700;">⏳</span> Under active development</li>
-          </ul>
-          <div style="display: flex; gap: 10px; flex-direction: column;">
-            <button class="btn btn-secondary btn-full" disabled style="opacity: 0.5; cursor: not-allowed; pointer-events: none; border-color: rgba(245, 158, 11, 0.3); color: #f59e0b;">
-              🚧 Android Client (Under Development)
-            </button>
-            <p style="font-size: 0.8rem; color: var(--text-dim); text-align: center;">
-              Client application is currently under development.
-            </p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
+      vidB.addEventListener('timeupdate', () => {
+        if (activeVid === vidB) handleLoopCheck();
+      });
 
-  <!-- 6. FAQ Section -->
-  <section class="section" id="faq">
-    <div class="container container-narrow">
-      <div class="section-head">
-        <span class="tag-label">COMMON INQUIRIES</span>
-        <h2 class="section-title">Frequently Asked Questions</h2>
-        <p class="section-desc">Clear, direct answers about our architecture, roadmap, and private testing.</p>
-      </div>
-
-      <div class="accordion" id="faqAccordion">
-        <div class="accordion-item">
-          <button class="accordion-trigger">
-            <span>What stage is NETFORGE currently in?</span>
-            <span class="accordion-icon">+</span>
-          </button>
-          <div class="accordion-content">
-            <p>NETFORGE is currently in an active private early-access testing phase. We are validating our
-              cryptographic routing infrastructure and configuration deployment before opening general availability.</p>
-          </div>
-        </div>
-
-        <div class="accordion-item">
-          <button class="accordion-trigger">
-            <span>Which VPN protocol does NETFORGE use?</span>
-            <span class="accordion-icon">+</span>
-          </button>
-          <div class="accordion-content">
-            <p>NETFORGE operates on modern VLESS + XTLS-Vision + Reality. Unlike older protocols that can be fingerprinted and throttled by ISPs, Reality disguises proxy handshakes as ordinary HTTPS traffic to top public CDN nodes.</p>
-          </div>
-        </div>
-
-        <div class="accordion-item">
-          <button class="accordion-trigger">
-            <span>Do I need to install a custom NETFORGE app?</span>
-            <span class="accordion-icon">+</span>
-          </button>
-          <div class="accordion-content">
-            <p>No. While our official desktop client is currently in development, you can connect immediately using established open-source clients like v2rayNG (Android), v2rayN (Windows), or Hiddify. Simply import your provided subscription link or scan the QR code.</p>
-          </div>
-        </div>
-
-        <div class="accordion-item">
-          <button class="accordion-trigger">
-            <span>Why are you starting with Windows and Android?</span>
-            <span class="accordion-icon">+</span>
-          </button>
-          <div class="accordion-content">
-            <p>Windows and Android represent the majority of our early testing community. By focusing our initial
-              testing on these two operating systems, we can rigorously verify tunnel stability, split DNS behavior, and
-              roaming handovers before expanding.</p>
-          </div>
-        </div>
-
-        <div class="accordion-item">
-          <button class="accordion-trigger">
-            <span>How does early access work?</span>
-            <span class="accordion-icon">+</span>
-          </button>
-          <div class="accordion-content">
-            <p>Early access is strictly limited to the first 20 members. Submit your email in the form below. Once the 20-member cap is reached, registration will be closed. Early testers receive private onboarding and direct tunnel configuration credentials.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 7. Early-Access Section -->
-  <section class="section" id="early-access">
-    <div class="container container-narrow">
-      <div class="early-access-card">
-        <span class="tag-label" style="color:var(--electric-cyan); border-color:rgba(0,210,255,0.4);">LIMITED TO FIRST 20 MEMBERS</span>
-        <h2 style="font-size:2.2rem; margin-bottom:12px; color:#fff;">Request Early Access (First 20 Members Only)</h2>
-        <p style="color:var(--text-secondary); max-width:540px; margin:0 auto;">
-          Be among the first 20 members to test NETFORGE. Early access is strictly capped at 20 members to ensure dedicated bandwidth and private testing feedback.
-        </p>
-
-        <form class="early-access-form" id="earlyAccessForm">
-          <div class="form-row">
-            <input type="email" class="form-input" id="waitlistEmail" required
-              placeholder="Enter your email address...">
-            <select class="form-select" id="waitlistPlatform" aria-label="Select Platform">
-              <option value="Both">Early Tester (First 20 Members)</option>
-              <option value="Windows" disabled>Windows (Under Development)</option>
-              <option value="Android" disabled>Android (Under Development)</option>
-            </select>
-          </div>
-          <button type="submit" class="btn btn-primary btn-lg">Claim 1 of 20 Early Access Slots</button>
-        </form>
-
-        <!-- Dynamic Confirmation Notice -->
-        <div class="confirmation-box" id="waitlistConfirmation">
-          <h4 style="color:#fff; font-size:1.15rem; margin-bottom:6px;">🎉 You're on the early-access list!</h4>
-          <p style="color:var(--text-secondary); font-size:0.9rem;" id="confirmationDetails">
-            We've reserved your slot among the first 20 members for early testing. You will receive an invitation when configuration credentials are ready.
-          </p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 8. Footer & Legal Placeholders -->
-  <footer class="footer">
-    <div class="container">
-      <div class="footer-top">
-        <div class="footer-brand-col">
-          <div class="brand">
-            <img src="logo-square.png" alt="NETFORGE" style="width:28px; height:28px; border-radius:6px; object-fit:contain;">
-            <div class="brand-text">NET<span>FORGE</span></div>
-          </div>
-          <p>
-            Next-generation privacy and anti-censorship tunnels engineered on modern VLESS and Reality protocol architecture.
-          </p>
-          <a href="mailto:info.netforge@gmail.com" class="footer-contact-link">info.netforge@gmail.com</a>
-        </div>
-
-        <div class="footer-links-group">
-          <div class="footer-col">
-            <h4>Products & Network</h4>
-            <ul>
-              <li><a href="vpn.html">VPN Overview</a></li>
-              <li><a href="purchase.html">Purchase Plans</a></li>
-              <li><a href="purchase.html">Purchase VPN</a></li>
-              <li><a href="locations.html">Server Locations</a></li>
-              <li><a href="status.html">Network Status</a></li>
-            </ul>
-          </div>
-
-          <div class="footer-col">
-            <h4>Client & Portal</h4>
-            <ul>
-              <li><a href="login.html">Member Login</a></li>
-              <li><a href="dashboard.html">Member Dashboard</a></li>
-              <li><a href="docs.html">Setup Documentation</a></li>
-              <li><a href="support.html">Customer Support</a></li>
-              <li><a href="#early-access">Request Early Access</a></li>
-            </ul>
-          </div>
-
-          <div class="footer-col">
-            <h4>Legal</h4>
-            <ul>
-              <li><a href="#legal">Privacy Policy</a></li>
-              <li><a href="#legal">Terms of Service</a></li>
-              <li><a href="#legal">Vulnerability Disclosure</a></li>
-            </ul>
-          </div>
-        </div>
-      </div>
-
-      <div class="footer-bottom">
-        <div>&copy; 2026 NETFORGE VPN. All rights reserved.</div>
-        <div style="font-size:0.75rem; color:var(--text-dim);">
-          Engineered for privacy, uncapped streaming, and zero ISP throttling.
-        </div>
-      </div>
-    </div>
-  </footer>
-
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="script.js"></script>
+      // Ensure primary video auto-plays
+      const primaryPlay = vidA.play();
+      if (primaryPlay !== undefined) {
+        primaryPlay.catch(() => {
+          // Fallback if browser requires user interaction for autoplay
+          document.addEventListener('click', () => vidA.play(), { once: true });
+        });
+      }
+    })();
+  </script>
 </body>
 
 </html>
+`

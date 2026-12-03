@@ -3,37 +3,70 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>NETFORGE VPN | Customer Portal Login</title>
+  <title>NETFORGE — Customer Portal Authentication</title>
   <link rel="icon" type="image/png" href="logo-square.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=3.1">
 </head>
-<body>
+<body style="min-height:100vh; display:flex; flex-direction:column; justify-content:space-between;">
 
   <!-- Floating Glass Navbar -->
-  <div class="header-wrapper">
-    <header class="navbar" id="navbar">
+  <header class="header-wrapper">
+    <div class="container navbar">
       <a href="index.html" class="brand">
-        <img src="logo-square.png" alt="NETFORGE" style="width:28px; height:28px; border-radius:6px; object-fit:contain;">
+        <div class="brand-icon-wrap">
+          <img src="logo-square.png" alt="NETFORGE" style="width:100%; height:100%; object-fit:contain;">
+        </div>
         <div class="brand-text">NET<span>FORGE</span></div>
+        <span class="brand-badge">PORTAL</span>
       </a>
 
-      <div class="nav-actions">
-        <a href="index.html" class="btn btn-secondary btn-sm">&larr; Back to Website</a>
-        <a href="index.html#early-access" class="btn btn-primary btn-sm">Early Access (First 20 Members)</a>
-      </div>
-    </header>
-  </div>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="about.html">About</a></li>
+        <li><a href="purchase.html">Pricing</a></li>
+        <li><a href="docs.html">Documentation</a></li>
+        <li><a href="support.html">Support</a></li>
+      </ul>
 
-  <!-- Auth Container -->
-  <div class="auth-wrapper">
-    <div class="auth-card">
-      <div style="text-align:center; margin-bottom:24px;">
-        <img src="logo-square.png" alt="NETFORGE" style="margin:0 auto 14px; width:44px; height:44px; border-radius:8px; object-fit:contain; display:block;">
-        <h2 style="font-size:1.6rem; font-weight:800; color:#fff;">Customer Portal</h2>
-        <p style="color:var(--text-secondary); font-size:0.88rem; margin-top:4px;">Manage your V2Ray devices, configs, and access credentials</p>
+      <div class="nav-actions">
+        <a href="index.html" class="nav-btn-login">&larr; Back to Home</a>
+        <a href="purchase.html" class="nav-btn-cta">
+          <span>Get Started</span>
+          <svg viewBox="0 0 16 16" fill="none"><path d="M4 12L12 4M12 4H6M12 4V10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <button class="burger-btn" id="burgerBtn" aria-label="Toggle navigation" onclick="toggleMobileDrawer()">
+          <span class="burger-line"></span>
+          <span class="burger-line"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer -->
+  <nav class="mobile-drawer" id="mobileDrawer">
+    <div class="mobile-drawer-links">
+      <a href="about.html">About (More Info)</a>
+      <a href="purchase.html">Pricing Plans</a>
+      <a href="docs.html">Documentation</a>
+      <a href="support.html">Support Desk</a>
+      <div class="mobile-drawer-divider"></div>
+      <a href="login.html" class="active">Client Login</a>
+      <a href="purchase.html" style="color:var(--purple-light); font-weight:700;">Get Started &rarr;</a>
+    </div>
+  </nav>
+
+  <!-- Auth Main Layout -->
+  <main class="auth-wrapper" style="flex:1; display:flex; align-items:center; justify-content:center; padding:120px 20px 60px; position:relative;">
+    <div class="hero-aura" style="top:10%;"></div>
+
+    <div class="auth-card" style="position:relative; z-index:2;">
+      <div style="text-align:center; margin-bottom:28px;">
+        <div class="brand-icon-wrap" style="width:48px; height:48px; margin:0 auto 16px; border-radius:12px; box-shadow:0 0 24px var(--purple-glow);">
+          <img src="logo-square.png" alt="NETFORGE" style="width:100%; height:100%; object-fit:contain;">
+        </div>
+        <h2 style="font-size:1.65rem; font-weight:800; color:#fff; letter-spacing:-0.02em;">Customer Portal</h2>
+        <p style="color:var(--text-muted); font-size:0.88rem; margin-top:6px;">Manage your V2Ray devices, configs, and access credentials</p>
       </div>
 
       <!-- Auth Switch Tabs -->
@@ -46,25 +79,25 @@
       <form id="signInForm" onsubmit="handlePortalAuth(event, 'signin')">
         <div class="form-group">
           <label class="form-label">Email or Account ID</label>
-          <input type="email" class="form-control" required placeholder="alex@netforge.user" id="signInEmail" value="tester@netforge.internal">
+          <input type="email" class="form-control" required placeholder="alex@netforge.user" id="signInEmail">
         </div>
 
         <div class="form-group">
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
             <label class="form-label" style="margin:0;">Master Password</label>
-            <a href="#" style="font-size:0.80rem; color:var(--electric-cyan);" onclick="alert('Password reset link sent to registered email.')">Forgot?</a>
+            <a href="#" style="font-size:0.80rem; color:var(--purple-light); text-decoration:none;" onclick="event.preventDefault(); showToast('Password reset link sent to your registered email.', 'info');">Forgot?</a>
           </div>
-          <input type="password" class="form-control" required placeholder="••••••••••••" id="signInPassword" value="••••••••••••">
+          <input type="password" class="form-control" required placeholder="••••••••••••" id="signInPassword">
         </div>
 
         <div style="display:flex; align-items:center; gap:8px; margin-bottom:24px; font-size:0.86rem; color:var(--text-secondary);">
-          <input type="checkbox" id="rememberMe" checked>
-          <label for="rememberMe">Remember session on this device</label>
+          <input type="checkbox" id="rememberMe" checked style="accent-color:var(--purple-primary);">
+          <label for="rememberMe" style="cursor:pointer;">Remember session on this device</label>
         </div>
 
         <button type="submit" class="btn btn-primary btn-full btn-lg">Sign In to Dashboard &rarr;</button>
 
-        <div style="margin-top:20px; text-align:center; font-size:0.80rem; color:var(--text-dim); background:rgba(0,210,255,0.06); padding:10px; border-radius:var(--radius-sm); border:1px solid var(--border-subtle);">
+        <div style="margin-top:20px; text-align:center; font-size:0.80rem; color:var(--text-muted); background:rgba(139,92,246,0.06); padding:12px; border-radius:var(--radius-sm); border:1px solid rgba(139,92,246,0.18);">
           ℹ️ Early tester credentials pre-filled. Click above to open the customer portal.
         </div>
       </form>
@@ -102,18 +135,28 @@
         <button type="submit" class="btn btn-primary btn-full btn-lg">Register & Enter Portal &rarr;</button>
       </form>
     </div>
-  </div>
+  </main>
 
   <!-- Minimal Footer -->
-  <footer class="footer" style="padding:24px 0; border-top:1px solid var(--border-subtle);">
-    <div class="container" style="text-align:center; font-size:0.80rem; color:var(--text-dim);">
-      &copy; 2026 NETFORGE VPN. V2Ray-Compatible Customer Dashboard.
+  <footer class="footer" style="padding:24px 0; border-top:1px solid var(--border-subtle); background:transparent;">
+    <div class="container" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; font-size:0.82rem; color:var(--text-dim);">
+      <div>&copy; 2026 NETFORGE Technologies. Customer Authentication Portal.</div>
+      <div style="display:flex; gap:16px;">
+        <a href="docs.html">Protocol Specs</a>
+        <a href="status.html">Status</a>
+        <a href="support.html">Support</a>
+      </div>
     </div>
   </footer>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="script.js"></script>
+  <script src="script.js?v=2.1"></script>
   <script>
+    window.toggleMobileDrawer = function() {
+      document.getElementById('mobileDrawer')?.classList.toggle('is-open');
+      document.getElementById('burgerBtn')?.classList.toggle('is-active');
+    };
+
     (function() {
       function applyTabFromUrl() {
         const params = new URLSearchParams(window.location.search);

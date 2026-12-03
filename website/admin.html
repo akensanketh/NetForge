@@ -7,8 +7,7 @@
   <link rel="icon" type="image/png" href="logo-square.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=3.1">
   <style>
     .admin-container {
       max-width: 1400px;
@@ -38,7 +37,7 @@
       margin-bottom: 24px;
     }
     .metric-card {
-      background: #060a1e;
+      background: var(--bg-card);
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-md);
       padding: 20px;
@@ -50,16 +49,16 @@
     }
     .metric-card.pending {
       border-color: rgba(245, 158, 11, 0.45);
-      background: linear-gradient(180deg, rgba(245, 158, 11, 0.1) 0%, #060a1e 60%);
+      background: linear-gradient(180deg, rgba(245, 158, 11, 0.1) 0%, var(--bg-card) 60%);
       box-shadow: 0 4px 20px rgba(245, 158, 11, 0.15);
     }
     .metric-card.approved {
       border-color: rgba(16, 185, 129, 0.45);
-      background: linear-gradient(180deg, rgba(16, 185, 129, 0.1) 0%, #060a1e 60%);
+      background: linear-gradient(180deg, rgba(16, 185, 129, 0.1) 0%, var(--bg-card) 60%);
     }
     .metric-card.rejected {
       border-color: rgba(239, 68, 68, 0.45);
-      background: linear-gradient(180deg, rgba(239, 68, 68, 0.1) 0%, #060a1e 60%);
+      background: linear-gradient(180deg, rgba(239, 68, 68, 0.1) 0%, var(--bg-card) 60%);
     }
     .metric-val {
       font-size: 2.2rem;
@@ -110,9 +109,9 @@
       color: #fff;
     }
     .filter-btn.active {
-      background: var(--electric-cyan);
+      background: var(--purple-light);
       color: #030712;
-      border-color: var(--electric-cyan);
+      border-color: var(--purple-light);
       font-weight: 700;
     }
     .search-input-box {
@@ -140,7 +139,7 @@
       align-items: center;
       justify-content: space-between;
       background: #0d163a;
-      border: 1px solid var(--electric-cyan);
+      border: 1px solid var(--purple-light);
       border-radius: var(--radius-sm);
       padding: 12px 20px;
       margin-bottom: 16px;
@@ -163,7 +162,7 @@
     }
     .receipt-preview-thumb:hover {
       transform: scale(1.15);
-      border-color: var(--electric-cyan);
+      border-color: var(--purple-light);
       box-shadow: 0 0 12px rgba(0, 210, 255, 0.4);
     }
 
@@ -178,8 +177,8 @@
       gap: 10px;
     }
     .toast-alert {
-      background: #0a1128;
-      border: 1px solid var(--electric-cyan);
+      background: #0e0e14;
+      border: 1px solid var(--purple-light);
       border-radius: var(--radius-md);
       padding: 14px 20px;
       color: #fff;
@@ -249,20 +248,23 @@
   </div>
 
   <!-- Floating Glass Navbar -->
-  <div class="header-wrapper">
-    <header class="navbar" id="navbar">
+  <header class="header-wrapper">
+    <div class="container navbar">
       <a href="index.html" class="brand">
-        <img src="logo-square.png" alt="NETFORGE" style="width:28px; height:28px; border-radius:6px; object-fit:contain;">
-        <div class="brand-text">NET<span>FORGE</span> <span style="font-size:0.75rem; color:#f59e0b; font-weight:700; margin-left:8px; letter-spacing:1px; border:1px solid #f59e0b; padding:2px 8px; border-radius:10px;">ADMIN CENTER</span></div>
+        <div class="brand-icon-wrap">
+          <img src="logo-square.png" alt="NETFORGE" style="width:100%; height:100%; object-fit:contain;">
+        </div>
+        <div class="brand-text">NET<span>FORGE</span></div>
+        <span class="brand-badge" style="border-color:#f59e0b; color:#f59e0b;">ADMIN CENTER</span>
       </a>
 
       <div class="nav-actions">
         <a href="dashboard.html" class="btn btn-secondary btn-sm">Customer Dashboard</a>
         <a href="purchase.html" class="btn btn-secondary btn-sm">Checkout Page</a>
-        <button class="btn btn-sm btn-outline" onclick="lockAdminGate()">Lock Admin</button>
+        <button class="btn btn-sm btn-secondary" onclick="lockAdminGate()">Lock Admin</button>
       </div>
-    </header>
-  </div>
+    </div>
+  </header>
 
   <!-- Admin Main Workspace -->
   <div class="admin-container">
@@ -315,7 +317,7 @@
 
       <div class="metric-card">
         <div class="metric-label">Verified Bank Revenue</div>
-        <div class="metric-val" id="metricRevenue" style="color:var(--electric-cyan);">$0.00</div>
+        <div class="metric-val" id="metricRevenue" style="color:var(--purple-light);">$0.00</div>
         <span style="font-size:0.78rem; color:var(--text-secondary);">Cleared and reconciled funds</span>
       </div>
 
@@ -427,9 +429,9 @@
 
       <div style="background:rgba(255,255,255,0.03); border:1px solid var(--border-subtle); border-radius:var(--radius-sm); padding:14px; margin-bottom:14px; font-size:0.86rem;">
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px 16px;">
-          <div><span style="color:var(--text-dim);">Order ID:</span> <strong style="color:var(--electric-cyan);" id="mOrderRef">NF-ORD-00000</strong></div>
+          <div><span style="color:var(--text-dim);">Order ID:</span> <strong style="color:var(--purple-light);" id="mOrderRef">NF-ORD-00000</strong></div>
           <div><span style="color:var(--text-dim);">Customer:</span> <strong style="color:#fff;" id="mBuyerEmail">user@example.com</strong></div>
-          <div><span style="color:var(--text-dim);">Expected Amount:</span> <strong style="color:var(--electric-cyan);" id="mAmount">$78.96</strong></div>
+          <div><span style="color:var(--text-dim);">Expected Amount:</span> <strong style="color:var(--purple-light);" id="mAmount">$78.96</strong></div>
           <div><span style="color:var(--text-dim);">Bank Ref (UTR):</span> <code style="color:#fff; font-weight:700;" id="mTxRef">TXN-000000</code></div>
         </div>
       </div>
@@ -668,7 +670,7 @@
   </div>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="script.js?v=1.5"></script>
+  <script src="script.js?v=2.1"></script>
   <script>
     // Global State
     let allOrders = [];
@@ -906,7 +908,7 @@
               <span style="font-size:0.75rem; color:var(--text-secondary);">${order.user_email}</span>
             </td>
             <td>
-              <strong style="color:var(--electric-cyan); font-size:0.95rem;">$${Number(order.amount).toFixed(2)}</strong><br>
+              <strong style="color:var(--purple-light); font-size:0.95rem;">$${Number(order.amount).toFixed(2)}</strong><br>
               <span style="font-size:0.75rem; color:var(--text-dim);">${order.plan_name}</span>
             </td>
             <td>

@@ -15,6 +15,35 @@ if (window.supabase) {
 }
 window.supabaseClient = supabaseClient;
 
+/* ==========================================================================
+   0. Global Non-Blocking Toast Notification System
+   ========================================================================== */
+window.showToast = function(message, type = 'info') {
+  let container = document.querySelector('.toast-container');
+  if (!container) {
+    container = document.createElement('div');
+    container.className = 'toast-container';
+    container.setAttribute('aria-live', 'polite');
+    document.body.appendChild(container);
+  }
+  const toast = document.createElement('div');
+  toast.className = `toast-alert toast-${type}`;
+  const dot = document.createElement('span');
+  dot.className = 'toast-dot';
+  const text = document.createElement('span');
+  text.textContent = message;
+  toast.appendChild(dot);
+  toast.appendChild(text);
+  container.appendChild(toast);
+
+  setTimeout(() => {
+    toast.style.opacity = '0';
+    toast.style.transform = 'translateX(12px)';
+    toast.style.transition = 'opacity 0.25s ease, transform 0.25s ease';
+    setTimeout(() => toast.remove(), 260);
+  }, 3600);
+};
+
 document.addEventListener('DOMContentLoaded', () => {
   initNavbar();
   initFaqAccordion();
@@ -207,13 +236,13 @@ window.handlePortalAuth = async function(event, type) {
   let password = '';
   let name = '';
   if (type === 'signin') {
-    email = document.getElementById('signInEmail')?.value?.trim() || 'user@netforge.internal';
-    password = document.getElementById('signInPassword')?.value || 'DemoPass123!';
-    name = email.split('@')[0];
+    email = document.getElementById('signInEmail')?.value?.trim() || '';
+    password = document.getElementById('signInPassword')?.value || '';
+    name = email.split('@')[0] || 'Member';
   } else {
-    email = document.getElementById('regEmail')?.value?.trim() || 'newuser@netforge.internal';
-    password = document.getElementById('regPassword')?.value || 'DemoPass123!';
-    name = document.getElementById('regName')?.value?.trim() || email.split('@')[0];
+    email = document.getElementById('regEmail')?.value?.trim() || '';
+    password = document.getElementById('regPassword')?.value || '';
+    name = document.getElementById('regName')?.value?.trim() || email.split('@')[0] || 'Member';
   }
 
   let userProfile = {
@@ -469,7 +498,6 @@ function initDashboardTabs() {
     } catch (err) {}
   }
 
-  const dlConfBtn = document.getElementById('triggerDownloadConfBtn');
   if (dlConfBtn) {
     dlConfBtn.addEventListener('click', () => {
       const dev = document.getElementById('configDeviceSelect')?.value || 'Active-Device';
@@ -478,7 +506,6 @@ function initDashboardTabs() {
     });
   }
 
-  const showQrBtn = document.getElementById('triggerShowQrBtn');
   if (showQrBtn) {
     showQrBtn.addEventListener('click', () => {
       const dev = document.getElementById('configDeviceSelect')?.value || 'Active Device';
@@ -583,7 +610,7 @@ window.copyVmessLink = function(btn) {
       btn.textContent = 'Copied vmess:// Link!';
       setTimeout(() => btn.textContent = orig, 2000);
     } else {
-      alert('V2Ray VMess Link copied to clipboard!');
+      showToast('V2Ray VMess Link copied to clipboard!', 'success');
     }
   });
 };
@@ -770,7 +797,7 @@ window.simulateServerRefresh = function() {
     btn.disabled = true;
     btn.textContent = '⚡ Testing...';
     setTimeout(() => {
-      alert('Bare-metal fleet latency check completed: All USA and India 1Gbps uplink nodes are operating with 0% packet loss.');
+      showToast('Bare-metal fleet latency check completed: All USA and India 1Gbps uplink nodes are operating with 0% packet loss.', 'success');
       btn.disabled = false;
       btn.textContent = '⚡ Re-Test Latencies';
     }, 600);

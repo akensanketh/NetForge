@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About NETFORGE | Private Network Infrastructure & More Info</title>
+  <link rel="icon" type="image/png" href="logo-square.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="styles.css?v=3.1">
+</head>
+<body>
+
+  <!-- Floating Glass Navbar -->
+  <header class="header-wrapper">
+    <div class="container navbar">
+      <a href="index.html" class="brand">
+        <div class="brand-icon-wrap">
+          <img src="logo-square.png" alt="NETFORGE" style="width:100%; height:100%; object-fit:contain;">
+        </div>
+        <div class="brand-text">NET<span>FORGE</span></div>
+        <span class="brand-badge">ABOUT</span>
+      </a>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="about.html" class="active">About</a></li>
+        <li><a href="purchase.html">Pricing</a></li>
+        <li><a href="docs.html">Documentation</a></li>
+        <li><a href="support.html">Support</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <a href="login.html" class="nav-btn-login">Login</a>
+        <a href="purchase.html" class="nav-btn-cta">
+          <span>Get Started</span>
+          <svg viewBox="0 0 16 16" fill="none"><path d="M4 12L12 4M12 4H6M12 4V10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <button class="burger-btn" id="burgerBtn" aria-label="Toggle navigation" onclick="toggleMobileDrawer()">
+          <span class="burger-line"></span>
+          <span class="burger-line"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer -->
+  <nav class="mobile-drawer" id="mobileDrawer">
+    <div class="mobile-drawer-links">
+      <a href="about.html" class="active">About (More Info)</a>
+      <a href="purchase.html">Pricing Plans</a>
+      <a href="docs.html">Documentation</a>
+      <a href="support.html">Support Desk</a>
+      <div class="mobile-drawer-divider"></div>
+      <a href="login.html">Client Login</a>
+      <a href="purchase.html" style="color:var(--purple-light); font-weight:700;">Get Started &rarr;</a>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero-section" style="padding-bottom: 24px;">
+    <div class="hero-aura"></div>
+    <div class="container hero-content">
+      <div class="pill-badge">
+        <span class="status-indicator"></span> Next-Generation Private Connectivity
+      </div>
+
+      <h1 class="hero-title">
+        Engineered for Privacy.<br>
+        <span class="gradient-heading">Built Without Compromise.</span>
+      </h1>
+
+      <p class="hero-desc">
+        NETFORGE is an independent private network built on modern VLESS, XTLS-Vision, and REALITY protocols — delivering undetectable encrypted tunnels, bare-metal 1Gbps+ throughput, and strict zero-logging architecture.
+      </p>
+    </div>
+  </section>
+
+  <!-- Core Architecture & Principles -->
+  <section class="section" style="padding-top: 20px;">
+    <div class="container container-narrow">
+
+      <!-- Overview Highlight Banner -->
+      <div class="status-banner" style="margin-bottom: 36px;">
+        <div class="status-left">
+          <div class="status-badge-lg" style="background: rgba(139, 92, 246, 0.14); border-color: rgba(139, 92, 246, 0.35); color: var(--purple-light);">⚡</div>
+          <div>
+            <h3 style="font-size:1.25rem; color:#fff; margin-bottom:4px; font-weight:700;">Why NETFORGE Exists</h3>
+            <p style="color:var(--text-muted); font-size:0.9rem; line-height:1.55;">
+              Legacy VPNs are easily fingerprinted and throttled by deep packet inspection. NETFORGE disguises encrypted traffic as standard TLS 1.3 web handshakes so your connection stays fast, private, and reliable everywhere.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 Key Pillars -->
+      <h3 style="font-size:1.3rem; margin-bottom:16px; color:#fff; font-weight:700;">Core Infrastructure Pillars</h3>
+      <div class="cards-grid" style="grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); margin-bottom: 40px;">
+        <div class="card" style="padding:24px;">
+          <div style="font-size:1.5rem; margin-bottom:10px;">🛡️</div>
+          <h4 style="color:#fff; font-size:1.05rem; margin-bottom:8px; font-weight:700;">VLESS + REALITY Stealth</h4>
+          <p style="color:var(--text-muted); font-size:0.86rem; line-height:1.6;">
+            Eliminates TLS-in-TLS overhead and active probing fingerprints. Traffic blends seamlessly into normal HTTPS flows without custom certificates on the edge.
+          </p>
+        </div>
+
+        <div class="card" style="padding:24px;">
+          <div style="font-size:1.5rem; margin-bottom:10px;">🚀</div>
+          <h4 style="color:#fff; font-size:1.05rem; margin-bottom:8px; font-weight:700;">XTLS-Vision Acceleration</h4>
+          <p style="color:var(--text-muted); font-size:0.86rem; line-height:1.6;">
+            Direct kernel-assisted splice and zero-copy packet forwarding keep latency low and bandwidth high for 4K streaming, remote work, and large transfers.
+          </p>
+        </div>
+
+        <div class="card" style="padding:24px;">
+          <div style="font-size:1.5rem; margin-bottom:10px;">🔒</div>
+          <h4 style="color:#fff; font-size:1.05rem; margin-bottom:8px; font-weight:700;">RAM-Only Zero Logging</h4>
+          <p style="color:var(--text-muted); font-size:0.86rem; line-height:1.6;">
+            Nodes operate without persistent connection logs, DNS history, or IP tracking. Session state lives strictly in volatile memory and vanishes on disconnect.
+          </p>
+        </div>
+
+        <div class="card" style="padding:24px;">
+          <div style="font-size:1.5rem; margin-bottom:10px;">🌐</div>
+          <h4 style="color:#fff; font-size:1.05rem; margin-bottom:8px; font-weight:700;">Sign-In App Access (In Dev)</h4>
+          <p style="color:var(--text-muted); font-size:0.86rem; line-height:1.6;">
+            Dedicated Windows and Android apps (currently in development) connect directly via your signed-in NETFORGE account — no manual URLs or third-party config imports.
+          </p>
+        </div>
+      </div>
+
+      <!-- Technical Specifications Table -->
+      <h3 style="font-size:1.3rem; margin-bottom:16px; color:#fff; font-weight:700;">Technical Specifications</h3>
+      <div class="data-table-wrapper" style="margin-bottom: 40px;">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Component</th>
+              <th>Specification</th>
+              <th>Purpose</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong style="color:#fff;">Transport Protocol</strong></td>
+              <td><code>VLESS + XTLS-Vision</code></td>
+              <td>Low-overhead encrypted stream with zero double-encryption penalty</td>
+            </tr>
+            <tr>
+              <td><strong style="color:#fff;">Obfuscation Layer</strong></td>
+              <td><code>REALITY (TLS 1.3 uTLS)</code></td>
+              <td>Defeats Deep Packet Inspection (DPI) and active server probing</td>
+            </tr>
+            <tr>
+              <td><strong style="color:#fff;">Uplink Capacity</strong></td>
+              <td>1 Gbps – 10 Gbps Bare-Metal</td>
+              <td>Dedicated unthrottled transit across USA, Europe, and Asia nodes</td>
+            </tr>
+            <tr>
+              <td><strong style="color:#fff;">DNS Resolution</strong></td>
+              <td>Encrypted DoH / Local Unbound</td>
+              <td>Prevents ISP DNS hijacking and third-party query leaks</td>
+            </tr>
+            <tr>
+              <td><strong style="color:#fff;">Authentication</strong></td>
+              <td>Account Sign-In Only (No URLs)</td>
+              <td>VPN activates only when signed in on Windows or Android (In Dev)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- How It Works / Quick CTA -->
+      <div class="card" style="padding:32px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:24px;">
+        <div style="max-width: 560px;">
+          <h3 style="font-size:1.35rem; color:#fff; margin-bottom:8px; font-weight:700;">Ready to deploy your private tunnel?</h3>
+          <p style="color:var(--text-muted); font-size:0.9rem; line-height:1.6;">
+            Choose a membership tier, receive your cryptographic VLESS/REALITY configuration in your Customer Portal, and connect in under two minutes.
+          </p>
+        </div>
+        <div style="display:flex; gap:12px; flex-wrap:wrap;">
+          <a href="purchase.html" class="btn btn-primary">View Pricing &rarr;</a>
+          <a href="docs.html" class="btn btn-secondary">Setup Guides</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Luxury Dark Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-columns">
+        <div class="footer-bio">
+          <div class="brand" style="margin-bottom:12px;">
+            <div class="brand-icon-wrap" style="width:28px; height:28px;">
+              <img src="logo-square.png" alt="NETFORGE" style="width:100%; height:100%; object-fit:contain;">
+            </div>
+            <div class="brand-text">NET<span>FORGE</span></div>
+          </div>
+          <p>Lightweight private connectivity through VLESS, XTLS-Vision, and REALITY protocols engineered for speed and censorship resistance.</p>
+          <div class="protocol-notice">Zero-logging RAM-only infrastructure with end-to-end encrypted transport.</div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="about.html">About NETFORGE</a></li>
+            <li><a href="status.html">Network Status</a></li>
+            <li><a href="support.html">Contact Support</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Protocol</h4>
+          <ul>
+            <li><a href="docs.html">VLESS &amp; REALITY</a></li>
+            <li><a href="docs.html">Client Guides</a></li>
+            <li><a href="docs.html">Router Firmware</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Access</h4>
+          <ul>
+            <li><a href="purchase.html">Pricing Plans</a></li>
+            <li><a href="login.html">Client Portal</a></li>
+            <li><a href="support.html">Engineering Support</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>&copy; 2026 NETFORGE Technologies. All rights reserved. Zero-logging audited infrastructure.</div>
+        <div style="display:flex; gap:16px;">
+          <a href="about.html">About</a>
+          <a href="docs.html">Protocol Specs</a>
+          <a href="status.html">Telemetry</a>
+          <a href="support.html">Contact</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js?v=2.1"></script>
+  <script>
+    window.toggleMobileDrawer = function() {
+      document.getElementById('mobileDrawer')?.classList.toggle('is-open');
+      document.getElementById('burgerBtn')?.classList.toggle('is-active');
+    };
+  </script>
+</body>
+</html>
