@@ -292,6 +292,8 @@ button, input, select, textarea {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  white-space: nowrap;
+  flex-shrink: 0;
   height: 40px;
   padding: 0 20px;
   border-radius: var(--radius-pill);
@@ -315,6 +317,8 @@ button, input, select, textarea {
   align-items: center;
   justify-content: center;
   gap: 6px;
+  white-space: nowrap;
+  flex-shrink: 0;
   height: 40px;
   padding: 0 22px;
   border-radius: var(--radius-pill);
@@ -691,6 +695,8 @@ button, input, select, textarea {
   display: inline-flex;
   align-items: center;
   gap: 6px;
+  white-space: nowrap;
+  flex-shrink: 0;
   background-color: var(--purple-tint);
   border: 1px solid var(--border-purple);
   color: var(--purple-light);
@@ -1018,6 +1024,10 @@ button, input, select, textarea {
 .status-badge-lg {
   width: 48px;
   height: 48px;
+  min-width: 48px;
+  min-height: 48px;
+  flex-shrink: 0;
+  aspect-ratio: 1 / 1;
   border-radius: 50%;
   background: var(--accent-emerald-tint);
   border: 2px solid var(--accent-emerald);
@@ -1113,6 +1123,7 @@ button, input, select, textarea {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 12px;
   padding: 12px 0;
   border-bottom: 1px solid var(--border-subtle);
 }
@@ -1125,6 +1136,7 @@ button, input, select, textarea {
   color: var(--ink-muted);
   font-family: var(--font-mono);
   font-size: 0.82rem;
+  flex-shrink: 0;
 }
 
 .bank-val {
@@ -1133,10 +1145,14 @@ button, input, select, textarea {
   color: #ffffff;
   display: flex;
   align-items: center;
+  justify-content: flex-end;
   gap: 10px;
+  min-width: 0;
+  text-align: right;
 }
 
 .btn-mini-copy {
+  flex-shrink: 0;
   background: rgba(255, 255, 255, 0.08);
   border: 1px solid var(--border-subtle);
   color: var(--ink-secondary);
@@ -1178,8 +1194,15 @@ button, input, select, textarea {
   padding: 18px 22px;
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 16px;
   margin-bottom: 24px;
+}
+
+.form-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
 }
 
 .auth-banner-success {
@@ -1200,6 +1223,8 @@ button, input, select, textarea {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
 }
 
 .invoice-title {
@@ -1786,6 +1811,51 @@ button, input, select, textarea {
   }
   .plan-select-ink {
     padding: 16px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .plan-select-ink > div:last-child {
+    text-align: left !important;
+    padding-left: 34px;
+  }
+  .form-grid-2 {
+    grid-template-columns: 1fr;
+  }
+  .nav-actions {
+    gap: 8px;
+  }
+  .nav-btn-login, .nav-btn-cta {
+    height: 34px;
+    padding: 0 12px;
+    font-size: 0.78rem;
+  }
+  .brand-badge {
+    display: none;
+  }
+  .status-banner {
+    padding: 20px;
+  }
+  .status-left {
+    align-items: flex-start;
+    gap: 14px;
+  }
+  .data-table {
+    min-width: 560px;
+  }
+  .bank-ledger-box {
+    padding: 16px;
+  }
+  .bank-data-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+  .bank-val {
+    width: 100%;
+    justify-content: space-between;
+    text-align: left;
+    word-break: break-word;
   }
 }
 

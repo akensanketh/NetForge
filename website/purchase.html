@@ -7,7 +7,7 @@
   <link rel="icon" type="image/png" href="logo-square.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=3.1">
+  <link rel="stylesheet" href="styles.css?v=3.2">
   <script>
     // Modal controllers
     window.openModal = function(id) {
@@ -185,7 +185,7 @@
               <div style="display: flex; align-items: center; gap: 16px;">
                 <input type="radio" name="planChoice" id="plan2y" value="2year" checked style="accent-color: var(--purple); width: 18px; height: 18px;">
                 <div>
-                  <div style="display: flex; align-items: center; gap: 8px;">
+                  <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 4px;">
                     <strong style="color: #ffffff; font-size: 1.05rem;">2-Year Long-Term Egress</strong>
                     <span class="stamp-badge" style="font-size: 0.65rem; padding: 2px 8px; background: rgba(139, 92, 246, 0.25);">75% SAVINGS • RECOMMENDED</span>
                   </div>
@@ -220,7 +220,7 @@
                 Recipient & Device Parameters
               </h3>
 
-              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px;">
+              <div class="form-grid-2" style="margin-bottom: 16px;">
                 <div class="form-group" style="margin-bottom: 0;">
                   <label class="form-label">Full Name / Handle</label>
                   <input type="text" class="form-input" id="buyerName" required placeholder="e.g. Alex Turner">
@@ -232,7 +232,7 @@
                 </div>
               </div>
 
-              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+              <div class="form-grid-2">
                 <div class="form-group" style="margin-bottom: 0;">
                   <label class="form-label">Primary Target Device</label>
                   <select class="form-select" id="buyerDevice">
