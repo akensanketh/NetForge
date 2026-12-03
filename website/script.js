@@ -251,46 +251,54 @@ window.handlePortalAuth = async function(event, type) {
     role: 'Member'
   };
 
-  // Connect to Supabase Auth if client is active
-  if (window.supabaseClient) {
-    try {
-      if (type === 'signin') {
-        const { data, error } = await window.supabaseClient.auth.signInWithPassword({
-          email,
-          password
-        });
-        if (error) {
-          console.warn('[Supabase Auth Sign-In]', error.message);
-        } else if (data && data.user) {
-          userProfile = {
-            id: data.user.id,
-            email: data.user.email,
-            name: data.user.user_metadata?.name || email.split('@')[0],
-            role: 'Member'
-          };
-        }
-      } else {
-        const { data, error } = await window.supabaseClient.auth.signUp({
-          email,
-          password,
-          options: {
-            data: { name: email.split('@')[0] }
-          }
-        });
-        if (error) {
-          console.warn('[Supabase Auth Sign-Up]', error.message);
-        } else if (data && data.user) {
-          userProfile = {
-            id: data.user.id,
-            email: data.user.email,
-            name: email.split('@')[0],
-            role: 'Member'
-          };
-        }
+  // Connect to Supabase Auth (required)
+  if (!window.supabaseClient) {
+    showToast('Authentication service unavailable. Please refresh and try again.', 'error');
+    return;
+  }
+
+  try {
+    if (type === 'signin') {
+      const { data, error } = await window.supabaseClient.auth.signInWithPassword({
+        email,
+        password
+      });
+      if (error || !data?.user) {
+        showToast(error?.message || 'Invalid email or password.', 'error');
+        return;
       }
-    } catch (err) {
-      console.warn('[Supabase Auth Notice]', err);
+      userProfile = {
+        id: data.user.id,
+        email: data.user.email,
+        name: data.user.user_metadata?.name || email.split('@')[0],
+        role: 'Member'
+      };
+    } else {
+      const { data, error } = await window.supabaseClient.auth.signUp({
+        email,
+        password,
+        options: {
+          data: { name: email.split('@')[0] }
+        }
+      });
+      if (error) {
+        showToast(error.message || 'Registration failed.', 'error');
+        return;
+      }
+      if (!data?.session) {
+        showToast('Account created! Please verify your email link before signing in.', 'success');
+        return;
+      }
+      userProfile = {
+        id: data.user.id,
+        email: data.user.email,
+        name: email.split('@')[0],
+        role: 'Member'
+      };
     }
+  } catch (err) {
+    showToast('Network error contacting authentication server.', 'error');
+    return;
   }
 
   // Store active session user
@@ -394,7 +402,6 @@ function initDashboardTabs() {
                 To ensure authenticated payments, V2Ray configuration generation and VMess access credentials are locked until our billing administrator reconciles the incoming transfer with our bank account.
               </p>
             </div>
-            <a href="admin.html" target="_blank" class="btn btn-outline btn-sm" style="font-size:0.78rem; border-color:rgba(245,158,11,0.5); color:#f59e0b;">Admin Approvals &rarr;</a>
           </div>
         </div>
       `;

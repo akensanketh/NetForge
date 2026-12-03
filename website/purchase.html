@@ -266,31 +266,31 @@
               <!-- Bank Account Details Card -->
               <div class="bank-ledger-box">
                 <div class="bank-data-row">
-                  <span class="bank-label">Beneficiary Entity:</span>
+                  <span class="bank-label">Account Name:</span>
                   <span class="bank-val" id="dispBeneficiary">
-                    <span>NETFORGE Network Technologies Ltd.</span>
-                    <button type="button" class="btn-mini-copy" onclick="copyText('NETFORGE Network Technologies Ltd.', this)">COPY</button>
+                    <span>S G A S Rajasinghe</span>
+                    <button type="button" class="btn-mini-copy" onclick="copyText('S G A S Rajasinghe', this)">COPY</button>
                   </span>
                 </div>
                 <div class="bank-data-row">
-                  <span class="bank-label">Bank Institution:</span>
+                  <span class="bank-label">Bank Name:</span>
                   <span class="bank-val" id="dispBankName">
-                    <span>Global Commercial Bank</span>
-                    <button type="button" class="btn-mini-copy" onclick="copyText('Global Commercial Bank', this)">COPY</button>
+                    <span>DFCC Bank</span>
+                    <button type="button" class="btn-mini-copy" onclick="copyText('DFCC Bank', this)">COPY</button>
                   </span>
                 </div>
                 <div class="bank-data-row">
                   <span class="bank-label">Account Number:</span>
                   <span class="bank-val" id="dispAccountNum">
-                    <span style="letter-spacing: 0.5px;">4092-8821-9014-5520</span>
-                    <button type="button" class="btn-mini-copy" onclick="copyText('4092882190145520', this)">COPY</button>
+                    <span style="letter-spacing: 0.5px;">102070868501</span>
+                    <button type="button" class="btn-mini-copy" onclick="copyText('102070868501', this)">COPY</button>
                   </span>
                 </div>
                 <div class="bank-data-row">
-                  <span class="bank-label">Routing / SWIFT:</span>
+                  <span class="bank-label">Branch Name:</span>
                   <span class="bank-val" id="dispSwift">
-                    <span>NFGBINBB092</span>
-                    <button type="button" class="btn-mini-copy" onclick="copyText('NFGBINBB092', this)">COPY</button>
+                    <span>Piliyandala - 024</span>
+                    <button type="button" class="btn-mini-copy" onclick="copyText('Piliyandala - 024', this)">COPY</button>
                   </span>
                 </div>
                 <div class="bank-data-row">
@@ -583,8 +583,8 @@
               <button type="button" class="btn btn-secondary btn-sm" onclick="handleLogout(event)">Switch</button>
             `;
           }
-          if (buyerName && !buyerName.value) buyerName.value = user.name || 'Alex Turner';
-          if (buyerEmail && !buyerEmail.value) buyerEmail.value = user.email || 'tester@netforge.internal';
+          if (buyerName && !buyerName.value) buyerName.value = user.name || '';
+          if (buyerEmail && !buyerEmail.value) buyerEmail.value = user.email || '';
           if (navAuthBtn) {
             navAuthBtn.textContent = 'Dashboard';
             navAuthBtn.href = 'dashboard.html';
@@ -592,16 +592,6 @@
         } catch (e) {}
       }
     }
-
-    window.quickTesterLogin = function() {
-      const user = {
-        email: 'tester@netforge.internal',
-        name: 'Alex Turner',
-        role: 'Member'
-      };
-      localStorage.setItem('netforge_portal_user', JSON.stringify(user));
-      checkAuthStatus();
-    };
 
     window.handleLogout = function(e) {
       if (e) e.preventDefault();

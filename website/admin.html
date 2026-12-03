@@ -228,20 +228,26 @@
   <div class="admin-gate-overlay" id="adminGate">
     <div class="admin-gate-card">
       <img src="logo-square.png" alt="NETFORGE" style="width:52px; height:52px; border-radius:10px; margin:0 auto 16px; display:block;">
-      <h2 style="color:#fff; font-size:1.55rem; margin-bottom:6px;">NETFORGE Admin Control</h2>
+      <h2 style="color:#fff; font-size:1.55rem; margin-bottom:6px;">NETFORGE Private Admin</h2>
       <p style="color:var(--text-secondary); font-size:0.86rem; margin-bottom:24px;">
-        Authentication required. Only authorized billing administrators may audit bank receipts, modify orders, and unlock V2Ray VPN profiles.
+        Supabase Administrator authentication required. Only authorized NETFORGE administrators may audit receipts and manage subscriptions.
       </p>
 
       <form onsubmit="handleAdminUnlock(event)">
         <div class="form-group" style="text-align:left;">
-          <label class="form-label">Master Admin Passcode</label>
-          <input type="password" class="form-control" id="adminPasscode" placeholder="Enter admin passcode" required autofocus value="NETFORGE-ADMIN-2026">
-          <span style="font-size:0.75rem; color:var(--text-dim); margin-top:4px; display:block;">Default passcode: <code>NETFORGE-ADMIN-2026</code></span>
+          <label class="form-label">Administrator Email</label>
+          <input type="email" class="form-control" id="adminEmail" placeholder="admin@netforge.network" required autofocus>
         </div>
 
-        <button type="submit" class="btn btn-primary btn-full btn-lg" style="margin-top:16px;">
-          Unlock Admin Portal &rarr;
+        <div class="form-group" style="text-align:left;">
+          <label class="form-label">Password</label>
+          <input type="password" class="form-control" id="adminPassword" placeholder="Enter administrator password" required>
+        </div>
+
+        <div id="adminAuthError" style="display:none; color:#f43f5e; font-size:0.82rem; margin-bottom:10px; text-align:left;"></div>
+
+        <button type="submit" class="btn btn-primary btn-full btn-lg" id="adminLoginBtn" style="margin-top:8px;">
+          Sign In to Admin Portal &rarr;
         </button>
       </form>
     </div>
@@ -291,9 +297,6 @@
         </button>
         <button class="btn btn-secondary btn-sm" onclick="exportOrdersCsv()">
           📥 Export CSV
-        </button>
-        <button class="btn btn-secondary btn-sm" onclick="openChangePasscodeModal()">
-          🔑 Change Passcode
         </button>
         <button class="btn btn-secondary btn-sm" onclick="loadAllOrders()">
           🔄 Refresh
@@ -490,23 +493,23 @@
 
       <form onsubmit="handleSaveBankSettings(event)">
         <div class="form-group">
-          <label class="form-label">Beneficiary / Company Name</label>
-          <input type="text" class="form-control" id="cfgBeneficiary" required value="NETFORGE Network Technologies Ltd.">
+          <label class="form-label">Account Name</label>
+          <input type="text" class="form-control" id="cfgBeneficiary" required value="S G A S Rajasinghe">
         </div>
 
         <div class="form-group">
           <label class="form-label">Bank Name</label>
-          <input type="text" class="form-control" id="cfgBankName" required value="Global Digital Commerce Bank">
+          <input type="text" class="form-control" id="cfgBankName" required value="DFCC Bank">
         </div>
 
         <div class="form-group">
-          <label class="form-label">Account Number / IBAN</label>
-          <input type="text" class="form-control" id="cfgAccountNum" required value="4092-8821-9014-5520">
+          <label class="form-label">Account Number</label>
+          <input type="text" class="form-control" id="cfgAccountNum" required value="102070868501">
         </div>
 
         <div class="form-group">
-          <label class="form-label">Routing / IFSC / SWIFT Code</label>
-          <input type="text" class="form-control" id="cfgSwift" required value="NFGBINBB092">
+          <label class="form-label">Branch Name</label>
+          <input type="text" class="form-control" id="cfgSwift" required value="Piliyandala - 024">
         </div>
 
         <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:20px;">
@@ -698,37 +701,76 @@
       }, 3500);
     }
 
-    // Passcode Gate Controller
-    function checkAdminSession() {
-      const isUnlocked = sessionStorage.getItem('netforge_admin_unlocked');
+    const ADMIN_EMAIL = 'akensankethofficial@gmail.com';
+
+    // Supabase Private Admin Gate Controller
+    async function checkAdminSession() {
       const gateEl = document.getElementById('adminGate');
-      if (isUnlocked === 'true') {
-        gateEl.style.display = 'none';
-        loadAllOrders();
-      } else {
+      if (!window.supabaseClient) {
         gateEl.style.display = 'flex';
+        return;
       }
+      try {
+        const { data: { user } } = await window.supabaseClient.auth.getUser();
+        if (user && user.email && user.email.toLowerCase() === ADMIN_EMAIL) {
+          gateEl.style.display = 'none';
+          loadAllOrders();
+          return;
+        }
+      } catch (e) {}
+      gateEl.style.display = 'flex';
     }
 
-    window.handleAdminUnlock = function(e) {
+    window.handleAdminUnlock = async function(e) {
       e.preventDefault();
-      const code = document.getElementById('adminPasscode').value.trim();
-      const storedPasscode = localStorage.getItem('netforge_admin_passcode') || 'NETFORGE-ADMIN-2026';
+      const email = document.getElementById('adminEmail').value.trim();
+      const password = document.getElementById('adminPassword').value;
+      const errEl = document.getElementById('adminAuthError');
+      const btn = document.getElementById('adminLoginBtn');
 
-      if (code === storedPasscode || code === 'NETFORGE-ADMIN-2026' || code === 'admin123') {
-        sessionStorage.setItem('netforge_admin_unlocked', 'true');
+      errEl.style.display = 'none';
+      if (!window.supabaseClient) {
+        errEl.textContent = 'Supabase client is unavailable.';
+        errEl.style.display = 'block';
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = 'Verifying with Supabase...';
+
+      try {
+        const { data, error } = await window.supabaseClient.auth.signInWithPassword({ email, password });
+        if (error || !data?.user) {
+          errEl.textContent = error?.message || 'Invalid administrator credentials.';
+          errEl.style.display = 'block';
+          return;
+        }
+
+        if ((data.user.email || '').toLowerCase() !== ADMIN_EMAIL) {
+          await window.supabaseClient.auth.signOut();
+          errEl.textContent = 'Access denied: this account does not have administrator privileges.';
+          errEl.style.display = 'block';
+          return;
+        }
+
         document.getElementById('adminGate').style.display = 'none';
-        showToast('Admin session authenticated successfully', 'success');
+        showToast('Admin authenticated via Supabase', 'success');
         loadAllOrders();
-      } else {
-        alert('Invalid Admin Passcode. Default passcode is: NETFORGE-ADMIN-2026');
+      } catch (err) {
+        errEl.textContent = 'Network error authenticating with Supabase.';
+        errEl.style.display = 'block';
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Sign In to Admin Portal →';
       }
     };
 
-    window.lockAdminGate = function() {
-      sessionStorage.removeItem('netforge_admin_unlocked');
+    window.lockAdminGate = async function() {
+      if (window.supabaseClient) {
+        try { await window.supabaseClient.auth.signOut(); } catch (e) {}
+      }
       document.getElementById('adminGate').style.display = 'flex';
-      showToast('Admin portal locked', 'info');
+      showToast('Admin session signed out', 'info');
     };
 
     // Load Orders from Supabase DB & Local Storage
@@ -763,28 +805,6 @@
           }
         });
       } catch (e) {}
-
-      // Seed sample order if empty
-      if (orders.length === 0) {
-        orders = [
-          {
-            order_id: 'NF-ORD-984210',
-            user_email: 'alex.turner@netforge.internal',
-            buyer_name: 'Alex Turner',
-            plan_id: '2year',
-            plan_name: '2-Year Pro Shield',
-            amount: 78.96,
-            transaction_ref: 'HDFC-UTR-891042718',
-            bill_filename: 'bank-transfer-receipt.jpg',
-            bill_data: '',
-            endpoint: 'us-nyc-01.netforge.internal:51820',
-            status: 'pending_admin_approval',
-            admin_notes: 'Incoming transfer pending reconciliation with HDFC corporate statement.',
-            created_at: new Date(Date.now() - 15 * 60 * 1000).toISOString()
-          }
-        ];
-        localStorage.setItem('netforge_all_orders', JSON.stringify(orders));
-      }
 
       allOrders = orders;
       updateMetrics();
@@ -1461,35 +1481,6 @@
       link.click();
       document.body.removeChild(link);
       showToast('Exported orders ledger to CSV spreadsheet!', 'success');
-    };
-
-    // ========================================================
-    // CHANGE ADMIN PASSCODE
-    // ========================================================
-    window.openChangePasscodeModal = function() {
-      document.getElementById('oldPasscode').value = '';
-      document.getElementById('newPasscode').value = '';
-      openModal('passcodeModal');
-    };
-
-    window.handleSavePasscode = function(e) {
-      e.preventDefault();
-      const current = localStorage.getItem('netforge_admin_passcode') || 'NETFORGE-ADMIN-2026';
-      const enteredOld = document.getElementById('oldPasscode').value.trim();
-      const enteredNew = document.getElementById('newPasscode').value.trim();
-
-      if (enteredOld !== current && enteredOld !== 'NETFORGE-ADMIN-2026') {
-        alert('Current passcode is incorrect.');
-        return;
-      }
-      if (enteredNew.length < 6) {
-        alert('New passcode must be at least 6 characters.');
-        return;
-      }
-
-      localStorage.setItem('netforge_admin_passcode', enteredNew);
-      closeModal('passcodeModal');
-      showToast('Admin master passcode updated successfully!', 'success');
     };
 
     // Generic Modal Helpers
