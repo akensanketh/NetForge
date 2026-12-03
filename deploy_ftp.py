@@ -17,14 +17,19 @@ try:
     print("Current directory:", ftp.pwd())
 
     files_to_upload = [
-        "purchase.html",
-        "create-checkout.php",
-        "pay.js",
-        "script.js",
-        "styles.css",
-        "pricing.html",
+        ".htaccess",
         "index.html",
-        "dashboard.html"
+        "about.html",
+        "purchase.html",
+        "docs.html",
+        "status.html",
+        "support.html",
+        "login.html",
+        "dashboard.html",
+        "admin.html",
+        "styles.css",
+        "script.js",
+        "logo-square.png"
     ]
 
     for filename in files_to_upload:

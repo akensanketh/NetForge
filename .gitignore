@@ -13,6 +13,11 @@ node_modules/
 *.tar.gz
 *.log
 
+# Compiled Client & Build Artifacts
+VPN (Software)/NetForge-Client/
+VPN (Software)/v2rayN/**/bin/
+VPN (Software)/v2rayN/**/obj/
+
 # OS & Editor Files
 .DS_Store
 Thumbs.db
